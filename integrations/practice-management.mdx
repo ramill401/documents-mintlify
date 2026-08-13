@@ -1,5 +1,5 @@
 ---
-title: "Practice Management System Integrations"
+title: "Dental PMS Integrations: Sync Patients and Appointments"
 sidebarTitle: "Practice Management"
 description: "Connect Peerlogic to Dentrix, Eaglesoft, Carestream Dental, Open Dental, Curve Dental, or Denticon to sync patient and appointment data automatically."
 ---
@@ -17,12 +17,12 @@ Your practice management system is the authoritative record for patient demograp
 | **Dentrix** | Direct API | Supports Dentrix G6 and later |
 | **Eaglesoft** | Direct API | Requires Eaglesoft 21 or later |
 | **Carestream Dental** | Direct API | Compatible with Carestream CS Solutions |
-| **Open Dental** | Direct API / Database | Self-hosted and cloud deployments supported |
+| **Open Dental** | Direct API | Self-hosted and cloud deployments supported |
 | **Curve Dental** | Cloud API | Native OAuth 2.0 connection |
 | **Denticon** | Cloud API | Multi-location support included |
 
 <Tip>
-  Don't see your PMS listed? Contact [Peerlogic Support](mailto:support@peerlogic.com) to ask about compatibility or request a new integration. Custom connections are also possible via the [Peerlogic REST API](/api-reference).
+  Don't see your PMS listed? Contact [Peerlogic Support](mailto:support@peerlogic.com) to ask about compatibility or request a new integration. Custom connections are also possible via the [Peerlogic REST API](/api-reference/introduction).
 </Tip>
 
 ## What the integration does
@@ -58,7 +58,7 @@ The steps below use **Dentrix** as the primary example. The overall flow is the 
   <Step title="Enter your PMS credentials">
     Provide the required connection details. For Dentrix, this includes:
     - **Server hostname or IP address** — the machine running Dentrix on your local network
-    - **Database name** — typically `DENTRIX` unless your IT team has customized it
+    - **Connection name** — a label to identify this integration in Peerlogic (for example, your practice or location name)
     - **Admin username and password** — your Dentrix administrator account credentials
 
     For cloud-based systems like Curve Dental or Denticon, you will be redirected to your PMS provider's login page to authorize the connection via OAuth.

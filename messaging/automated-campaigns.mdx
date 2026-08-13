@@ -1,5 +1,5 @@
 ---
-title: "Set Up Automated Messaging Campaigns"
+title: "Set Up Automated SMS Campaigns in Peerlogic Messaging"
 sidebarTitle: "Campaigns"
 description: "Create automated SMS sequences for appointment reminders, recall outreach, post-visit follow-ups, and review requests triggered by patient events."
 ---
@@ -46,21 +46,21 @@ Follow these steps to build a standard appointment reminder campaign with a book
   <Step title="Set the first trigger — appointment booked">
     Add your first message step. Set the trigger to **Appointment Booked** with a delay of **0 minutes** (immediate). Compose the confirmation message using personalization tokens:
 
-    ```
+    ```text
     Hi {patient_first_name}, your appointment with {provider_name} at {practice_name} is confirmed for {appointment_date} at {appointment_time}. Reply STOP to opt out.
     ```
   </Step>
   <Step title="Add the 48-hour reminder step">
     Click **Add Step**. Set the trigger to **X Days Before Appointment** and enter **2** days. Write your reminder message:
 
-    ```
+    ```text
     Hi {patient_first_name}, a friendly reminder that you have an appointment with {provider_name} at {practice_name} tomorrow, {appointment_date}. Questions? Just reply to this message.
     ```
   </Step>
   <Step title="Add the same-day reminder step">
     Click **Add Step** again. Set the trigger to **X Hours Before Appointment** and enter **3** hours. Compose a brief same-day message:
 
-    ```
+    ```text
     Hi {patient_first_name}, see you today at {appointment_time}! {practice_name} — {practice_address}. Reply STOP to opt out.
     ```
   </Step>
