@@ -1,0 +1,87 @@
+---
+title: "Track Call Sources and Outcomes with Peerlogic"
+sidebarTitle: "Call Tracking"
+description: "Attribute every patient call to its marketing source, tag calls with outcomes, and identify missed opportunities—so you know exactly which campaigns drive real appointments."
+---
+
+Call tracking connects the phone calls your practice receives to the marketing activity that prompted them. Instead of guessing whether your Google Ads spend or your website contact page is driving new patient calls, Peerlogic gives you a direct, call-by-call attribution trail—and then layers in outcome data so you can see which sources don't just generate calls, but actually convert to booked appointments.
+
+## How call attribution works
+
+Peerlogic uses **Dynamic Number Insertion (DNI)** to assign a unique tracking phone number to each marketing source or campaign. When a patient visits your website from a Google Ad, they see a number tied to that campaign. When they find you via organic search, they see a different number. When Peerlogic receives a call on any of those numbers, it records the source and links it to the full call record—transcript, sentiment score, and outcome tag included.
+
+Your main practice phone number does not change. Tracking numbers forward transparently to your existing line, so the patient experience is identical. The only difference is that Peerlogic knows exactly where that caller came from.
+
+## Setting up a tracking number
+
+<Steps>
+  <Step title="Navigate to Call Tracking settings">
+    In the Peerlogic dashboard, go to **Settings → Call Tracking → Tracking Numbers** and select **Add Tracking Number**.
+  </Step>
+  <Step title="Choose a source type">
+    Select the source category for this number—for example, **Paid Search**, **Organic Search**, **Social Media**, **Direct Mail**, or **Referral**. For paid campaigns, select **Google Ads** to enable automatic campaign-level attribution.
+  </Step>
+  <Step title="Name the campaign">
+    Enter a descriptive label such as `Google Ads – Implants Q3` or `Website – Homepage`. This name appears in all reports and call logs associated with this number.
+  </Step>
+  <Step title="Select the forwarding destination">
+    Enter your practice's main phone number (or the specific location number for multi-site practices). All calls to the tracking number forward here automatically.
+  </Step>
+  <Step title="Grab the tracking number">
+    Peerlogic provisions a local or toll-free number. Copy it and add it to the corresponding campaign, landing page, or marketing asset. If you're using DNI on your website, copy the provided JavaScript snippet and add it to your site's `<head>` tag—Peerlogic handles number swapping automatically.
+  </Step>
+  <Step title="Verify the setup">
+    Make a test call to the tracking number and confirm the call appears in **Analytics → Call Log** with the correct source label attached.
+  </Step>
+</Steps>
+
+## Tagging call outcomes
+
+After a call ends, Peerlogic can automatically suggest an outcome based on the transcript—or your team can manually tag it. Outcome tagging turns raw call volume into conversion data.
+
+**Available outcome tags include:**
+
+- Appointment Booked
+- Appointment Rescheduled
+- Callback Needed
+- Question Answered – No Appointment
+- Patient Declined
+- Wrong Number
+- Existing Patient – Non-Scheduling
+- Emergency / Urgent Care
+
+To manually tag a call, open the call detail panel from the **Call Log**, select **Tag Outcome**, choose the appropriate label, and select **Save**. Tags are reflected in the Campaign Performance and Team Performance reports immediately.
+
+<Note>
+  Peerlogic's AI will pre-populate an outcome suggestion based on the call transcript. Your team can accept the suggestion with one click or override it with the correct tag.
+</Note>
+
+## Handling missed calls and callbacks
+
+Every call that goes unanswered is logged in the **Missed Calls** queue under **Analytics → Call Tracking**. Peerlogic captures the caller's number, the tracking source, the time of the missed call, and—where available—a voicemail transcript so your team knows the context before calling back.
+
+**To work through the missed calls queue:**
+
+1. Open **Analytics → Missed Calls**.
+2. Filter by date range or location to focus on the most recent or highest-priority calls.
+3. Select a call to view the source, any voicemail transcript, and the caller's history with your practice.
+4. Select **Mark for Callback** to assign the call to a team member, or **Call Back Now** to initiate a return call directly from the dashboard.
+5. Once a callback is completed, tag the outcome so the call is removed from the open queue.
+
+<Tip>
+  Sort the missed calls queue by **Tracking Source** to see whether missed calls are concentrated on a particular campaign. A high missed-call rate on a paid campaign means you're paying for traffic that never reaches your team—consider adjusting call routing or staffing during peak ad hours.
+</Tip>
+
+## Frequently asked questions
+
+<Accordion title="How do tracking numbers work with my existing phone number?">
+  Tracking numbers are forwarding numbers—they route calls directly to your existing practice phone line. Your patients always reach the same staff, the same phone system, and the same hold music they're used to. Nothing changes on their end. Peerlogic simply intercepts the call metadata before it forwards, capturing the source and starting the recording. You can provision as many tracking numbers as you have active campaigns, and each one can forward to the same destination or to different locations.
+</Accordion>
+
+<Accordion title="Can I see which marketing campaign drove the most appointments?">
+  Yes. Open **Analytics → Campaign Performance** and set your desired date range. The report shows each tracking source ranked by call volume, answered rate, and—most importantly—Appointments Booked. Because Peerlogic links outcome tags to tracking numbers, you can see not just which campaign generated the most calls, but which one converted those calls into scheduled patients. Use this data to inform budget decisions with your marketing agency or internal team.
+</Accordion>
+
+<Accordion title="What happens to tracking numbers if I cancel a campaign?">
+  You can deactivate any tracking number at any time from **Settings → Call Tracking → Tracking Numbers**. Deactivating a number stops it from forwarding calls and removes it from active reports, but preserves all historical call data associated with that number. You can reactivate or reassign a number to a new campaign at any point.
+</Accordion>

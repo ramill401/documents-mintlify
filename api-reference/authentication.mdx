@@ -1,0 +1,121 @@
+---
+title: "Authenticate Requests to the Peerlogic API"
+sidebarTitle: "Authentication"
+description: "Generate API keys from your Peerlogic dashboard and pass them as Bearer tokens to authenticate every request to the REST API."
+---
+
+The Peerlogic API uses API key authentication. Every request you make must include a valid API key in the `Authorization` header. Keys are created and managed directly in your Peerlogic dashboard — no OAuth flows or token exchanges are required.
+
+## Generating an API Key
+
+To create a new API key, follow these steps:
+
+1. Log in to your [Peerlogic dashboard](https://app.peerlogic.com).
+2. Navigate to **Settings → API Keys** in the left sidebar.
+3. Click **Create API Key**.
+4. Give the key a descriptive name (for example, `Production Integration` or `Analytics Sync`).
+5. Select the appropriate **scope** for the key (see [API Key Scopes](#api-key-scopes) below).
+6. Click **Generate**. Your new key is displayed **once** — copy it immediately and store it securely.
+
+<Warning>
+  Peerlogic does not store your API key after it is generated. If you lose it, you must revoke the key and create a new one. Treat API keys like passwords.
+</Warning>
+
+## Authenticating Requests
+
+Pass your API key as a **Bearer token** in the `Authorization` header of every request:
+
+```http
+Authorization: Bearer YOUR_API_KEY
+```
+
+<CodeGroup>
+
+```bash cURL
+curl -X GET "https://api.peerlogic.com/v1/calls" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json"
+```
+
+```python Python
+import requests
+
+API_KEY = "YOUR_API_KEY"
+
+headers = {
+    "Authorization": f"Bearer {API_KEY}",
+    "Content-Type": "application/json",
+}
+
+response = requests.get("https://api.peerlogic.com/v1/calls", headers=headers)
+print(response.json())
+```
+
+```javascript Node.js
+const fetch = require("node-fetch");
+
+const API_KEY = "YOUR_API_KEY";
+
+const response = await fetch("https://api.peerlogic.com/v1/calls", {
+  method: "GET",
+  headers: {
+    Authorization: `Bearer ${API_KEY}`,
+    "Content-Type": "application/json",
+  },
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+</CodeGroup>
+
+## API Key Scopes
+
+When creating an API key, you choose a scope that controls what actions the key can perform:
+
+| Scope | Description |
+|---|---|
+| **Read-only** | Can call all `GET` endpoints. Cannot create, update, or delete any resource. Ideal for analytics dashboards and reporting integrations. |
+| **Read-write** | Can call all endpoints, including `POST`, `PUT`, and `DELETE`. Required for sending messages, creating contacts, and managing webhooks. |
+
+<Tip>
+  Follow the principle of least privilege. If your integration only needs to read call records or pull analytics, issue a read-only key. This limits the blast radius if the key is ever compromised.
+</Tip>
+
+## Authentication Errors
+
+If your API key is missing, malformed, or revoked, the API returns a `401 Unauthorized` response:
+
+```json
+{
+  "error": {
+    "code": "unauthorized",
+    "message": "The provided API key is invalid or has been revoked."
+  }
+}
+```
+
+If your key is valid but does not have permission for the requested action (for example, a read-only key attempting a `POST`), you will receive a `403 Forbidden` response:
+
+```json
+{
+  "error": {
+    "code": "forbidden",
+    "message": "Your API key does not have permission to perform this action."
+  }
+}
+```
+
+## Keeping Your API Key Secure
+
+API keys grant direct access to your practice data. Follow these best practices to keep them safe:
+
+- **Use environment variables.** Never hardcode your API key in source code. Store it in an environment variable (for example, `PEERLOGIC_API_KEY`) and reference it at runtime.
+- **Exclude keys from version control.** Add your `.env` file or secrets configuration to `.gitignore`. Use a secrets manager such as AWS Secrets Manager, HashiCorp Vault, or your CI/CD platform's built-in secrets store for production deployments.
+- **Scope keys to their purpose.** Create separate API keys for different environments (development, staging, production) and different integrations. This makes it easy to rotate a single key without impacting other systems.
+- **Rotate keys regularly.** Even if a key has not been compromised, periodic rotation is a good security habit.
+
+<Warning>
+  If you suspect an API key has been exposed — for example, accidentally committed to a public repository — revoke it immediately from **Settings → API Keys** in your Peerlogic dashboard and generate a replacement. Do not wait to confirm misuse.
+</Warning>

@@ -1,0 +1,289 @@
+---
+title: "Receive Real-Time Events with Peerlogic Webhooks"
+sidebarTitle: "Webhooks"
+description: "Configure webhook endpoints to receive real-time HTTP notifications when calls, messages, contacts, and appointment events occur in Peerlogic."
+---
+
+Webhooks let your systems react to events in Peerlogic the moment they happen. Instead of polling the API to check whether a call was completed or a message was delivered, you register an HTTPS endpoint and Peerlogic sends a POST request to that URL automatically whenever the relevant event occurs. This makes webhooks the right choice for triggering follow-up workflows, syncing data to external CRMs, alerting staff in real time, or driving any automation that depends on knowing about an event immediately.
+
+## Available webhook events
+
+Peerlogic can notify your endpoint for the following events:
+
+### Call events
+
+| Event | Description |
+|---|---|
+| `call.completed` | A call ended, regardless of outcome. Includes duration, direction, and outcome classification. |
+| `call.missed` | An inbound call was not answered by any agent or voicemail. |
+| `call.recording.ready` | A call recording has finished processing and its URL is available. |
+
+### Message events
+
+| Event | Description |
+|---|---|
+| `message.received` | An inbound SMS or MMS message arrived at one of your Peerlogic numbers. |
+| `message.delivered` | An outbound message was confirmed delivered by the carrier. |
+| `message.failed` | An outbound message could not be delivered after all carrier retries. |
+
+### Contact events
+
+| Event | Description |
+|---|---|
+| `contact.created` | A new contact record was created in Peerlogic, either manually or via PMS sync. |
+| `contact.updated` | An existing contact record was modified (name, phone number, or preferences). |
+
+### Appointment events
+
+| Event | Description |
+|---|---|
+| `appointment.reminder.sent` | An automated appointment reminder message was sent to a patient. |
+| `campaign.message.sent` | A message was sent as part of a recall or marketing campaign. |
+
+## Register a webhook endpoint
+
+<Steps>
+  <Step title="Open Webhooks settings">
+    In the Peerlogic dashboard, navigate to **Settings** > **Integrations** > **Webhooks** and click **Add Endpoint**.
+  </Step>
+  <Step title="Enter your endpoint URL">
+    Provide the full HTTPS URL of the server endpoint that will receive webhook payloads. Peerlogic requires HTTPS — plain HTTP endpoints are not accepted.
+  </Step>
+  <Step title="Select the events to subscribe to">
+    Check the events you want this endpoint to receive. You can subscribe a single endpoint to multiple events, or register separate endpoints for different event categories.
+  </Step>
+  <Step title="Save and copy your signing secret">
+    Click **Save Endpoint**. Peerlogic generates a unique **signing secret** for this endpoint. Copy this secret and store it securely — you will use it to verify the authenticity of incoming webhook requests. The secret is only shown once.
+  </Step>
+  <Step title="Send a test event">
+    Click **Send Test Event** next to your new endpoint. Peerlogic will deliver a sample payload to your URL. Confirm your server received it and returned an HTTP 200 response before going live.
+  </Step>
+</Steps>
+
+<Warning>
+  Your endpoint must return an HTTP 200 response **within 10 seconds** of receiving a webhook. If your server takes longer to respond, Peerlogic will treat the delivery as failed and trigger a retry. Move any long-running processing (database writes, third-party API calls) to a background job so your endpoint can acknowledge receipt immediately.
+</Warning>
+
+## Webhook payload format
+
+Every webhook Peerlogic sends is a JSON POST request with a `Content-Type: application/json` header. The payload always includes a top-level `event` field, a UTC `timestamp`, and a `data` object whose fields vary by event type.
+
+Below is a full example payload for the `call.completed` event:
+
+```json
+{
+  "event": "call.completed",
+  "timestamp": "2024-01-15T14:32:00Z",
+  "data": {
+    "call_id": "cl_abc123",
+    "direction": "inbound",
+    "from": "+15555551234",
+    "to": "+15555559876",
+    "duration_seconds": 187,
+    "outcome": "appointment_booked",
+    "recording_url": "https://api.peerlogic.com/recordings/cl_abc123",
+    "location_id": "loc_xyz789"
+  }
+}
+```
+
+**Top-level fields:**
+
+| Field | Type | Description |
+|---|---|---|
+| `event` | string | The event type, e.g. `call.completed` |
+| `timestamp` | string (ISO 8601) | UTC time the event was generated |
+| `data` | object | Event-specific payload fields |
+
+## Verifying webhook signatures
+
+Every request Peerlogic sends includes a `Peerlogic-Signature` header. This header contains an HMAC-SHA256 signature computed from the raw request body and your endpoint's signing secret. Verifying this signature ensures the request genuinely came from Peerlogic and was not tampered with in transit.
+
+The signature header format is:
+
+```
+Peerlogic-Signature: t=1705329120,v1=3b4f2c...
+```
+
+- **`t`** — Unix timestamp of when the request was sent (use this to reject requests older than a few minutes to prevent replay attacks)
+- **`v1`** — HMAC-SHA256 hex digest of `{t}.{raw_body}` using your signing secret
+
+### Verification code examples
+
+<Tabs>
+  <Tab title="Python">
+    ```python
+    import hmac
+    import hashlib
+    import time
+
+    def verify_peerlogic_signature(
+        raw_body: bytes,
+        signature_header: str,
+        signing_secret: str,
+        tolerance_seconds: int = 300,
+    ) -> bool:
+        """
+        Verify an incoming Peerlogic webhook signature.
+
+        Args:
+            raw_body: The raw (undecoded) request body bytes.
+            signature_header: The value of the Peerlogic-Signature header.
+            signing_secret: Your endpoint's signing secret from the dashboard.
+            tolerance_seconds: Reject requests older than this many seconds.
+
+        Returns:
+            True if the signature is valid and the timestamp is fresh.
+        """
+        try:
+            parts = dict(item.split("=", 1) for item in signature_header.split(","))
+            timestamp = parts["t"]
+            expected_sig = parts["v1"]
+        except (KeyError, ValueError):
+            return False
+
+        # Reject stale requests
+        if abs(time.time() - int(timestamp)) > tolerance_seconds:
+            return False
+
+        # Recompute the expected signature
+        signed_payload = f"{timestamp}.".encode() + raw_body
+        computed_sig = hmac.new(
+            signing_secret.encode(),
+            signed_payload,
+            hashlib.sha256,
+        ).hexdigest()
+
+        # Use a constant-time comparison to prevent timing attacks
+        return hmac.compare_digest(computed_sig, expected_sig)
+
+
+    # Example usage in a Flask route
+    from flask import Flask, request, abort
+
+    app = Flask(__name__)
+    SIGNING_SECRET = "whsec_your_signing_secret_here"
+
+    @app.route("/webhooks/peerlogic", methods=["POST"])
+    def handle_webhook():
+        signature = request.headers.get("Peerlogic-Signature", "")
+        if not verify_peerlogic_signature(request.get_data(), signature, SIGNING_SECRET):
+            abort(400, "Invalid signature")
+
+        payload = request.get_json()
+        event = payload["event"]
+
+        if event == "call.completed":
+            # Handle completed call
+            pass
+
+        return "", 200
+    ```
+  </Tab>
+  <Tab title="Node.js">
+    ```javascript
+    const crypto = require("crypto");
+
+    /**
+     * Verify an incoming Peerlogic webhook signature.
+     *
+     * @param {Buffer|string} rawBody - The raw request body.
+     * @param {string} signatureHeader - The value of the Peerlogic-Signature header.
+     * @param {string} signingSecret - Your endpoint's signing secret from the dashboard.
+     * @param {number} toleranceSeconds - Reject requests older than this many seconds (default 300).
+     * @returns {boolean} True if the signature is valid and the timestamp is fresh.
+     */
+    function verifyPeerlogicSignature(
+      rawBody,
+      signatureHeader,
+      signingSecret,
+      toleranceSeconds = 300
+    ) {
+      const parts = Object.fromEntries(
+        signatureHeader.split(",").map((part) => part.split("="))
+      );
+
+      const timestamp = parts["t"];
+      const expectedSig = parts["v1"];
+
+      if (!timestamp || !expectedSig) return false;
+
+      // Reject stale requests
+      const age = Math.abs(Date.now() / 1000 - parseInt(timestamp, 10));
+      if (age > toleranceSeconds) return false;
+
+      // Recompute the expected signature
+      const signedPayload = `${timestamp}.${rawBody}`;
+      const computedSig = crypto
+        .createHmac("sha256", signingSecret)
+        .update(signedPayload)
+        .digest("hex");
+
+      // Use a constant-time comparison to prevent timing attacks
+      return crypto.timingSafeEqual(
+        Buffer.from(computedSig),
+        Buffer.from(expectedSig)
+      );
+    }
+
+    // Example usage in an Express route
+    const express = require("express");
+    const app = express();
+    const SIGNING_SECRET = "whsec_your_signing_secret_here";
+
+    // Use express.raw() so you can access the unmodified body bytes
+    app.post(
+      "/webhooks/peerlogic",
+      express.raw({ type: "application/json" }),
+      (req, res) => {
+        const signature = req.headers["peerlogic-signature"] || "";
+
+        if (
+          !verifyPeerlogicSignature(req.body, signature, SIGNING_SECRET)
+        ) {
+          return res.status(400).send("Invalid signature");
+        }
+
+        const payload = JSON.parse(req.body);
+        const { event } = payload;
+
+        if (event === "call.completed") {
+          // Handle completed call
+        }
+
+        res.sendStatus(200);
+      }
+    );
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  Always verify signatures using the **raw request body** before any JSON parsing. Parsing the body first can alter whitespace or key ordering and cause verification to fail even for legitimate requests.
+</Note>
+
+## Retry behavior
+
+If your endpoint does not return an HTTP 200 response within 10 seconds, Peerlogic marks the delivery as failed and schedules a retry using exponential backoff:
+
+| Attempt | Delay after previous failure |
+|---|---|
+| 1st retry | 1 minute |
+| 2nd retry | 5 minutes |
+| 3rd retry | 30 minutes |
+
+After three failed retry attempts, Peerlogic stops retrying and marks the event as **undelivered**. You can view undelivered events and manually replay them from **Settings** > **Integrations** > **Webhooks** > **Event Logs**.
+
+HTTP responses in the `2xx` range (200–299) all count as successful. Redirects (`3xx`) are not followed — your endpoint should respond directly, not redirect to another URL.
+
+<Tip>
+  Monitor your endpoint's delivery rate from the **Event Logs** tab. If you see a pattern of failures at a specific time of day, it may indicate a scheduled maintenance window or a capacity issue on your server.
+</Tip>
+
+## Security best practices
+
+- **Always verify the signature** on every incoming request before processing the payload.
+- **Reject requests with stale timestamps** (older than 5 minutes) to prevent replay attacks.
+- **Use HTTPS** with a valid TLS certificate. Peerlogic will not deliver to plain HTTP endpoints.
+- **Allowlist Peerlogic's IP ranges** if your infrastructure uses IP-based firewall rules. Current IP ranges are listed in [Settings → Integrations → Webhooks](https://app.peerlogic.com/settings/integrations/webhooks).
+- **Return 200 immediately**, even if downstream processing fails. Log failures internally and handle them asynchronously so retries are only triggered by genuine delivery problems.

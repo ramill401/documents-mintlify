@@ -1,0 +1,113 @@
+---
+title: "API Rate Limits and Throttling"
+sidebarTitle: "Rate Limits"
+description: "Peerlogic enforces 1,000 requests per minute per API key. Learn how to read rate limit headers and handle 429 responses with retry logic."
+---
+
+To maintain reliability and fair access across all customers, the Peerlogic API enforces rate limits on every API key. Understanding how rate limiting works — and how to handle it gracefully in your integration — ensures your application stays responsive even under heavy load.
+
+## Rate Limit Allowance
+
+Each API key is allowed **1,000 requests per minute**. This limit is applied on a rolling 60-second window per key. Requests that exceed this threshold receive a `429 Too Many Requests` response until the window resets.
+
+| Scope | Limit |
+|---|---|
+| Requests per minute (per API key) | 1,000 |
+
+## Rate Limit Headers
+
+Every API response includes the following headers so you can monitor your current usage in real time:
+
+| Header | Description |
+|---|---|
+| `X-RateLimit-Limit` | The maximum number of requests allowed per minute for your API key. |
+| `X-RateLimit-Remaining` | The number of requests remaining in the current window. |
+| `X-RateLimit-Reset` | A UTC Unix timestamp indicating when the current window resets and your full allowance is restored. |
+
+Example response headers:
+
+```http
+X-RateLimit-Limit: 1000
+X-RateLimit-Remaining: 743
+X-RateLimit-Reset: 1718462460
+```
+
+## 429 Too Many Requests Response
+
+When you exceed the rate limit, the API returns a `429` status with a JSON error body and a `Retry-After` header indicating how many seconds to wait before retrying:
+
+```http
+HTTP/1.1 429 Too Many Requests
+Retry-After: 18
+X-RateLimit-Limit: 1000
+X-RateLimit-Remaining: 0
+X-RateLimit-Reset: 1718462460
+```
+
+```json
+{
+  "error": {
+    "code": "rate_limit_exceeded",
+    "message": "You have exceeded the rate limit of 1000 requests per minute. Please retry after 18 seconds."
+  }
+}
+```
+
+## Handling Rate Limits in Your Code
+
+The recommended strategy for handling `429` responses is **exponential backoff with jitter** — wait an increasing amount of time between retries, with a small random offset to avoid synchronized retry storms when multiple processes hit the limit simultaneously.
+
+The example below shows a robust retry wrapper in Python that reads the `Retry-After` header when available and falls back to exponential backoff:
+
+```python Python
+import requests
+import time
+import random
+
+API_KEY = "YOUR_API_KEY"
+BASE_URL = "https://api.peerlogic.com/v1"
+
+def request_with_retry(method, path, max_retries=5, **kwargs):
+    """Make an API request with automatic retry on rate limit errors."""
+    url = f"{BASE_URL}{path}"
+    headers = {
+        "Authorization": f"Bearer {API_KEY}",
+        "Content-Type": "application/json",
+    }
+    kwargs.setdefault("headers", {}).update(headers)
+
+    for attempt in range(max_retries):
+        response = requests.request(method, url, **kwargs)
+
+        if response.status_code != 429:
+            response.raise_for_status()
+            return response
+
+        # Respect the Retry-After header if present
+        retry_after = response.headers.get("Retry-After")
+        if retry_after:
+            wait = float(retry_after)
+        else:
+            # Exponential backoff: 2^attempt seconds + random jitter up to 1s
+            wait = (2 ** attempt) + random.uniform(0, 1)
+
+        print(f"Rate limited. Retrying in {wait:.1f}s (attempt {attempt + 1}/{max_retries})")
+        time.sleep(wait)
+
+    raise Exception("Max retries exceeded. Request failed due to rate limiting.")
+
+
+# Usage example
+response = request_with_retry("GET", "/calls", params={"limit": 50})
+calls = response.json()
+```
+
+<Tip>
+  You can significantly reduce your request volume — and avoid hitting rate limits — by using **date range filters** (`start_date`, `end_date`) and **location filters** (`location_id`) on list endpoints. Rather than fetching all records and filtering client-side, let the API do the filtering for you. Similarly, prefer larger `limit` values (up to 100) to retrieve more records per request and reduce total round trips.
+</Tip>
+
+## Best Practices
+
+- **Monitor `X-RateLimit-Remaining`** proactively. If it drops below a threshold (for example, 100), introduce deliberate pauses between requests rather than waiting for a `429`.
+- **Avoid polling loops.** If you need real-time notifications when new calls or messages arrive, use [Webhooks](/api-reference/webhooks) instead of polling the list endpoints repeatedly.
+- **Use separate API keys** for different workloads (for example, one key for your analytics pipeline, another for your messaging integration) so that a burst in one integration does not throttle another.

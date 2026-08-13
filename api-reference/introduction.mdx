@@ -1,0 +1,123 @@
+---
+title: "Peerlogic REST API Reference"
+sidebarTitle: "Introduction"
+description: "Explore the Peerlogic REST API to build custom integrations for dental organizations — manage calls, messages, contacts, and analytics programmatically."
+---
+
+The Peerlogic REST API gives you programmatic access to the data and automation capabilities powering your dental organization. You can retrieve call recordings and transcripts, send SMS and MMS messages, manage patient contacts, query practice analytics, and configure webhooks — all from your own systems and workflows.
+
+## Base URL
+
+Every API request is made to the following base URL:
+
+```
+https://api.peerlogic.com/v1
+```
+
+All endpoints described in this reference are relative to this base URL. For example, `GET /calls` maps to `https://api.peerlogic.com/v1/calls`.
+
+## Request Format
+
+The Peerlogic API accepts JSON request bodies. When sending a `POST` or `PUT` request, you must include the `Content-Type: application/json` header.
+
+```http
+Content-Type: application/json
+```
+
+Query parameters are used for filtering and pagination on `GET` endpoints. All timestamp values — both in requests and responses — must be formatted as **ISO 8601 strings in UTC**, for example `2024-06-15T14:30:00Z`.
+
+## Response Format
+
+Successful responses return a JSON object or array with an HTTP `2xx` status code. Paginated list endpoints wrap their results in a consistent envelope:
+
+```json
+{
+  "data": [...],
+  "next_cursor": "cur_01HXYZ9876ABCD",
+  "limit": 25
+}
+```
+
+Use the `next_cursor` value as the `cursor` query parameter in your next request to retrieve the following page. When `next_cursor` is `null`, you have reached the last page.
+
+## Error Format
+
+All errors follow a standard structure regardless of the HTTP status code:
+
+```json
+{
+  "error": {
+    "code": "invalid_request",
+    "message": "The 'start_date' parameter must be a valid ISO 8601 timestamp."
+  }
+}
+```
+
+| HTTP Status | Meaning |
+|---|---|
+| `400 Bad Request` | Your request is malformed or missing a required parameter. |
+| `401 Unauthorized` | Your API key is missing or invalid. |
+| `403 Forbidden` | Your API key does not have permission for this action. |
+| `404 Not Found` | The requested resource does not exist. |
+| `422 Unprocessable Entity` | The request is well-formed but contains semantic errors. |
+| `429 Too Many Requests` | You have exceeded the rate limit. |
+| `500 Internal Server Error` | An unexpected error occurred on the Peerlogic side. |
+
+## Quick Start
+
+The following example retrieves the 10 most recent inbound calls using `curl`. Replace `YOUR_API_KEY` with a key generated from your Peerlogic dashboard.
+
+```bash
+curl -X GET "https://api.peerlogic.com/v1/calls?direction=inbound&limit=10" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json"
+```
+
+A successful response looks like:
+
+```json
+{
+  "data": [
+    {
+      "id": "call_01HX1234ABCDEF",
+      "direction": "inbound",
+      "from": "+16025550192",
+      "to": "+16025550148",
+      "duration_seconds": 187,
+      "outcome": "appointment_booked",
+      "started_at": "2024-06-15T14:30:00Z",
+      "recording_url": "https://recordings.peerlogic.com/call_01HX1234ABCDEF.mp3",
+      "transcript_url": "https://api.peerlogic.com/v1/calls/call_01HX1234ABCDEF/transcript",
+      "location_id": "loc_01HXABC123"
+    }
+  ],
+  "next_cursor": "cur_01HXYZ9876ABCD",
+  "limit": 10
+}
+```
+
+## Explore the API
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="key" href="/api-reference/authentication">
+    Learn how to generate API keys and authenticate every request securely.
+  </Card>
+  <Card title="Rate Limits" icon="gauge-high" href="/api-reference/rate-limits">
+    Understand request limits, response headers, and how to handle throttling.
+  </Card>
+  <Card title="Calls" icon="phone" href="/api-reference/calls">
+    List and retrieve call records, recordings, and AI-generated transcripts.
+  </Card>
+  <Card title="Messages" icon="message-sms" href="/api-reference/messages">
+    Send SMS and MMS messages and retrieve full conversation history.
+  </Card>
+  <Card title="Contacts" icon="address-book" href="/api-reference/contacts">
+    Create, update, and retrieve patient contact records across your locations.
+  </Card>
+  <Card title="Analytics" icon="chart-line" href="/api-reference/analytics">
+    Query summary metrics including call outcomes and appointment bookings.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/api-reference/webhooks">
+    Register event subscriptions and receive real-time updates to your systems.
+  </Card>
+</CardGroup>

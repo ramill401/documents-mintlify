@@ -1,0 +1,103 @@
+---
+title: "Get Started with Peerlogic in 5 Steps"
+sidebarTitle: "Quickstart"
+description: "Go from sign-up to a fully live dental practice on Peerlogic in five straightforward steps — no technical background required."
+---
+
+Peerlogic is designed to get your practice up and running quickly. Whether you're a single-location office or a growing DSO, this guide walks you through the essential setup steps so you can start handling calls, messaging patients, and using AI-powered automation as fast as possible.
+
+<Tip>
+  Not sure where to begin, or setting up multiple locations at once? Peerlogic's onboarding team is ready to help. Reach out to [onboarding@peerlogic.com](mailto:onboarding@peerlogic.com) or contact your dedicated account manager to schedule a guided setup session.
+</Tip>
+
+<Steps>
+  <Step title="Sign In to the Dashboard">
+    Open your browser and navigate to [app.peerlogic.com](https://app.peerlogic.com). Enter the email address and password from your Peerlogic welcome email, then click **Sign In**.
+
+    If this is your first login, you will be prompted to set a permanent password and accept the terms of service. Once signed in, you'll land on the main dashboard, which gives you an at-a-glance view of recent calls, messages, and activity across your practice.
+
+    <Note>
+      If you haven't received a welcome email, check your spam or junk folder. Still nothing? Contact [support@peerlogic.com](mailto:support@peerlogic.com) to have your invite resent.
+    </Note>
+  </Step>
+
+  <Step title="Set Up Your First Location">
+    A **Location** in Peerlogic represents a single practice site — a physical office address with its own phone numbers, business hours, and staff. Every other resource you configure (extensions, AI settings, campaigns) belongs to a Location.
+
+    1. In the left navigation, select **Administration** → **Locations**.
+    2. Click **Add Location** and enter your practice name, street address, city, state, ZIP, and time zone.
+    3. Set your **Business Hours** — the days and times your front office is open. Peerlogic uses these hours to determine when to route calls to your team versus when to engage the AI Receptionist.
+    4. Click **Save Location**.
+
+    <Note>
+      If you manage multiple offices, you can add additional Locations now or return to this step later. See the [Locations guide](/administration/locations) for multi-location configuration details.
+    </Note>
+  </Step>
+
+  <Step title="Invite Your Team Members">
+    Bring your front-office staff, office manager, and any other team members onto the platform so they can access calls, messages, and reports.
+
+    1. Go to **Administration** → **Users**.
+    2. Click **Invite User** and enter the team member's name, email address, and select their **Role**:
+       - **Admin** — full access to all settings across all Locations
+       - **Manager** — can configure Location settings and view all activity
+       - **Agent** — handles calls and messages; limited access to settings
+       - **View Only** — read-only access to activity and reports
+    3. Assign the user to one or more Locations.
+    4. Click **Send Invite**. The team member will receive an email with a link to set up their password.
+
+    Repeat this process for each staff member who needs platform access. You can manage roles and Location assignments at any time from the **Users** page.
+  </Step>
+
+  <Step title="Configure Call Routing">
+    Call routing controls how incoming calls flow through your practice — which extensions ring, in what order, and what happens when no one answers.
+
+    1. Navigate to **Voice** → **Call Routing**.
+    2. Select your Location and click **Edit Routing**.
+    3. Choose a routing strategy:
+       - **Ring All** — all assigned extensions ring simultaneously
+       - **Round Robin** — calls cycle evenly across extensions
+       - **Sequential** — calls ring extensions one at a time in a defined order
+    4. Add the extensions (phone lines) that should receive inbound calls.
+    5. Set the **No Answer** behavior — for example, route to voicemail or hand off to the AI Receptionist.
+    6. Click **Save**.
+
+    <Tip>
+      Configure separate routing rules for business hours and after hours so calls are always handled appropriately, no matter when a patient calls.
+    </Tip>
+  </Step>
+
+  <Step title="Enable the AI Receptionist">
+    The Peerlogic AI Receptionist automatically answers calls when your team is unavailable, busy, or after hours. It greets patients by name, answers common questions, and can capture appointment requests — all without putting anyone on hold.
+
+    1. Go to **AI** → **AI Receptionist**.
+    2. Select the Location you want to enable it for.
+    3. Toggle **AI Receptionist** to **On**.
+    4. Choose the trigger — **After Hours**, **When Lines Are Busy**, or **Always On**.
+    5. Review and customize the greeting script and the topics the AI is authorized to handle.
+    6. Click **Save & Activate**.
+
+    <Note>
+      The AI Receptionist is powered by Peerlogic's Aimee AI agent. You can further customize Aimee's responses, knowledge base, and escalation rules from the [AI Settings](/ai/configuring-ai-responses) page.
+    </Note>
+  </Step>
+</Steps>
+
+## What's Next?
+
+Your practice is now live on Peerlogic. Explore the guides below to configure messaging, dive deeper into analytics, and unlock the full power of the platform.
+
+<CardGroup cols={2}>
+  <Card title="Account Setup" icon="user-gear" href="/getting-started/account-setup">
+    Fine-tune your practice profile, phone numbers, and team permissions
+  </Card>
+  <Card title="Key Concepts" icon="book-open" href="/getting-started/key-concepts">
+    Learn the core terminology and building blocks of Peerlogic
+  </Card>
+  <Card title="Voice & Call Routing" icon="phone" href="/voice/overview">
+    Deep-dive into call routing, recording, and voicemail configuration
+  </Card>
+  <Card title="AI Receptionist" icon="robot" href="/ai/ai-receptionist">
+    Customize how the AI Receptionist handles your patient calls
+  </Card>
+</CardGroup>

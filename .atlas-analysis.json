@@ -1,0 +1,135 @@
+{
+  "projectType": "saas",
+  "projectName": "Peerlogic",
+  "projectDescription": "Peerlogic is an AI-powered communications and automation platform built for dental organizations, providing a Voice AI receptionist, intelligent messaging, conversational analytics, and front-office automation.",
+  "theme": "maple",
+  "primaryColor": "#ef7025",
+  "lightColor": "#eec9bc",
+  "darkColor": "#4fa1ab",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Knowledge Base",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "getting-started/quickstart",
+              "getting-started/account-setup",
+              "getting-started/key-concepts"
+            ]
+          },
+          {
+            "group": "Voice",
+            "pages": [
+              "voice/overview",
+              "voice/call-routing",
+              "voice/voicemail",
+              "voice/call-recording"
+            ]
+          },
+          {
+            "group": "AI Receptionist & Aimee",
+            "pages": [
+              "ai/overview",
+              "ai/ai-receptionist",
+              "ai/aimee-agent",
+              "ai/configuring-ai-responses",
+              "ai/training-and-customization"
+            ]
+          },
+          {
+            "group": "Messaging",
+            "pages": [
+              "messaging/overview",
+              "messaging/sms-mms",
+              "messaging/two-way-texting",
+              "messaging/automated-campaigns"
+            ]
+          },
+          {
+            "group": "Analytics & Intelligence",
+            "pages": [
+              "analytics/overview",
+              "analytics/conversational-intelligence",
+              "analytics/call-tracking",
+              "analytics/reports-and-dashboards"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/practice-management",
+              "integrations/webhooks"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "administration/users-and-permissions",
+              "administration/locations",
+              "administration/billing",
+              "administration/security"
+            ]
+          },
+          {
+            "group": "Troubleshooting & Support",
+            "pages": [
+              "support/faq",
+              "support/troubleshooting",
+              "support/contact-support"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication",
+              "api-reference/rate-limits"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/calls",
+              "api-reference/messages",
+              "api-reference/contacts",
+              "api-reference/analytics",
+              "api-reference/webhooks"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Voice AI Receptionist — answers calls, books appointments, and handles patient inquiries automatically",
+    "Aimee AI Agent — configurable AI agent for front-office automation and patient engagement",
+    "Two-way SMS/MMS messaging for patient communications",
+    "Conversational intelligence with call transcription and sentiment analysis",
+    "Call routing, recording, and voicemail management",
+    "Analytics dashboards and call tracking reports",
+    "Automated messaging campaigns for recalls, reminders, and follow-ups",
+    "Practice management system integrations (Dentrix, Eaglesoft, etc.)",
+    "Multi-location support for DSOs and group practices",
+    "Role-based user permissions and enterprise administration"
+  ],
+  "publicApiSurface": [
+    "GET /calls — list and filter call records",
+    "GET /calls/{id} — retrieve call details and transcripts",
+    "POST /messages — send SMS/MMS messages",
+    "GET /messages — list message history",
+    "GET /contacts — list patient contacts",
+    "POST /contacts — create or update a contact",
+    "GET /analytics/summary — retrieve analytics summaries",
+    "POST /webhooks — register webhook endpoints",
+    "DELETE /webhooks/{id} — remove a webhook subscription"
+  ]
+}

@@ -1,0 +1,105 @@
+---
+title: "Peerlogic Key Concepts and Platform Terminology"
+sidebarTitle: "Key Concepts"
+description: "Understand the essential building blocks of Peerlogic — from Locations and Users to AI agents, Campaigns, and Conversational Intelligence."
+---
+
+Peerlogic brings together voice, messaging, AI, and analytics into a single platform built for dental organizations. Before you dive into configuring features, it helps to understand the core concepts and terminology you'll encounter throughout the product and this documentation. The definitions below explain what each concept is and how it fits into your day-to-day workflow.
+
+<Note>
+  Each concept below links to a dedicated guide where you can explore configuration options and best practices in depth. Use the [Quickstart](/getting-started/quickstart) if you're ready to start setting things up right away, or the [Account Setup guide](/getting-started/account-setup) to configure your profile and team.
+</Note>
+
+---
+
+## Core Platform Concepts
+
+**Locations**
+A Location is a single physical practice site — one office address. Everything in Peerlogic is organized at the Location level: phone numbers, call routing rules, business hours, AI settings, and staff assignments all belong to a specific Location. If your organization has multiple offices, each one is its own Location in Peerlogic. Admins can manage all Locations from a single account. See the [Locations guide](/administration/locations) for multi-location setup.
+
+---
+
+**Users & Roles**
+Users are the staff members who access the Peerlogic platform. Every User is assigned a Role that controls what they can see and do:
+
+- **Admin** — unrestricted access to settings, users, billing, and data across all Locations
+- **Manager** — can configure Location settings and view all activity; manages Agent-level users
+- **Agent** — handles day-to-day calls and messages; cannot modify system configuration
+- **View Only** — read-only access to activity, reports, and contact records
+
+A single User can hold different Roles at different Locations. See [Users & Permissions](/administration/users-and-permissions) for a full breakdown.
+
+---
+
+**Extensions**
+An Extension is a phone line assignment tied to a specific User or department within a Location. Extensions define who receives incoming calls and how calls are distributed across your team. When you configure call routing, you add Extensions to routing groups and set rules for how long each Extension rings before the call moves on. Extensions can also be mapped to direct-dial numbers.
+
+---
+
+**Phone Numbers**
+Phone Numbers are the inbound and outbound numbers associated with your Locations. Peerlogic can provision new numbers (local or toll-free) for your practice or port existing numbers from your current carrier. Each number is assigned to a Location and linked to a call routing rule. Numbers can also be designated for SMS/MMS messaging. See [Voice Overview](/voice/overview) for more detail.
+
+---
+
+**AI Receptionist**
+The AI Receptionist is an automated call-answering layer powered by Peerlogic's Aimee AI agent. When your team is unavailable — whether after hours, when all lines are busy, or whenever you choose — the AI Receptionist answers inbound calls, greets patients in a natural, conversational manner, and handles common inquiries without putting anyone on hold. You configure when it activates, what it says, and what topics it is authorized to address. See [AI Receptionist](/ai/ai-receptionist).
+
+---
+
+**Aimee AI Agent**
+Aimee is Peerlogic's core AI agent, the intelligence behind the AI Receptionist and automated messaging workflows. Aimee is trained on dental-practice communication patterns and can answer patient questions, capture appointment requests, send follow-up messages, and escalate to a human staff member when needed. You can customize Aimee's persona, knowledge base, escalation rules, and approved responses from the AI settings. See [Aimee AI Agent](/ai/aimee-agent) and [Configuring AI Responses](/ai/configuring-ai-responses).
+
+---
+
+**Contacts**
+Contacts are patient records in Peerlogic. Each Contact stores a patient's name, phone number(s), email address, and the full history of calls, messages, and AI interactions associated with them. Contacts can be created manually, imported in bulk, or synced automatically from your practice management system via an integration. See [Integrations](/integrations/overview) for sync setup.
+
+---
+
+**Campaigns**
+A Campaign is an automated messaging sequence — a series of SMS or MMS messages sent to a defined group of Contacts at scheduled intervals or triggered by specific events. Common use cases include appointment reminder sequences, recall outreach for overdue patients, post-visit follow-ups, and reactivation campaigns for lapsed patients. Campaigns are built and managed under **Messages** → **Campaigns**. See [Automated Campaigns](/messaging/automated-campaigns).
+
+---
+
+**Conversations**
+A Conversation in Peerlogic is a threaded record of all communication between your practice and a patient across a single continuous interaction — whether that's a phone call, a series of text messages, or a mix of both. The Conversations view gives your team a unified inbox so no patient touchpoint is missed or handled in isolation. Each Conversation is linked to a Contact record and stamped with timestamps, channel, and any AI involvement.
+
+---
+
+**Call Tracking**
+Call Tracking is the capability to monitor and attribute inbound calls to their sources. By assigning unique phone numbers to different marketing channels (website, Google Ads, direct mail, etc.), Peerlogic can tell you exactly which source drove a patient to call. Call Tracking data flows into your analytics dashboards and helps you measure the ROI of your marketing spend. See [Call Tracking](/analytics/call-tracking).
+
+---
+
+**Conversational Intelligence**
+Conversational Intelligence is Peerlogic's AI-driven analysis layer that runs on every recorded call. After each call, the system automatically transcribes the conversation, analyzes it for sentiment, identifies key topics (e.g., appointment requests, insurance questions, complaints), and scores it for outcome and opportunity. These insights are surfaced in the Analytics section and can be used to coach front-office staff, recover missed revenue, and improve the overall patient experience. See [Conversational Intelligence](/analytics/conversational-intelligence).
+
+---
+
+**Integrations**
+Integrations connect Peerlogic to the other software your practice uses — most importantly, your Practice Management System (PMS). Supported PMS integrations include Dentrix, Eaglesoft, Carestream, and others. When an integration is active, patient records, appointment data, and communication history can be synced in real time, reducing duplicate data entry and ensuring your team always has the full picture. Peerlogic also supports webhooks for custom integrations. See [Practice Management Integrations](/integrations/practice-management).
+
+---
+
+## Explore the Platform
+
+<CardGroup cols={2}>
+  <Card title="Voice & Call Routing" icon="phone" href="/voice/overview">
+    Configure how calls flow through your practice — routing, recording, and voicemail
+  </Card>
+  <Card title="AI Receptionist & Aimee" icon="robot" href="/ai/overview">
+    Set up and customize your AI-powered call answering and automation
+  </Card>
+  <Card title="Messaging & Campaigns" icon="message" href="/messaging/overview">
+    Send two-way SMS/MMS and automate patient outreach campaigns
+  </Card>
+  <Card title="Analytics & Intelligence" icon="chart-bar" href="/analytics/overview">
+    Turn every patient conversation into actionable insights
+  </Card>
+  <Card title="Integrations" icon="plug" href="/integrations/overview">
+    Connect Peerlogic to Dentrix, Eaglesoft, and other practice systems
+  </Card>
+  <Card title="Administration" icon="sliders" href="/administration/users-and-permissions">
+    Manage users, roles, locations, billing, and security settings
+  </Card>
+</CardGroup>

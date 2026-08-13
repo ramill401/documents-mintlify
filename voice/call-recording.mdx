@@ -1,0 +1,113 @@
+---
+title: "Enable and Manage Call Recordings"
+sidebarTitle: "Call Recording"
+description: "Enable automatic call recording per location or phone number in Peerlogic, access recordings in the dashboard, and stay compliant with state consent laws."
+---
+
+Call recording is one of the most valuable tools available to a dental practice. Recordings let you review patient conversations for accuracy, coach front-desk staff on scheduling and billing calls, verify what was discussed during treatment consultations, and feed the conversational intelligence engine that generates Peerlogic's call transcriptions and insights. This page explains how to enable recording, where to find your recordings, how they connect to transcription and analytics, and what compliance steps your practice must take before recording goes live.
+
+<Warning>
+  Call recording consent laws vary significantly by state. Some states require only one party to consent to a recording (the party doing the recording), while others require **all parties** on the call to consent before recording begins. You are responsible for complying with the laws applicable to your practice's state(s) of operation. Consult legal counsel before enabling call recording, and ensure your caller notification (see below) meets your state's requirements. Peerlogic's built-in recording disclosure announcement does not constitute legal advice.
+</Warning>
+
+## How Call Recording Works
+
+Peerlogic supports two recording modes:
+
+- **Automatic recording** — Every inbound and/or outbound call on a phone number or location is recorded from the moment the call connects. This is the most common configuration for dental practices.
+- **On-demand recording** — Staff can start and stop recording manually during a live call by pressing a key combination on their desk phone or softphone, or by clicking the **Record** button in the Peerlogic dashboard during an active call. Use this mode when you only need to record specific interactions.
+
+In both modes, recordings are stored securely in Peerlogic's cloud infrastructure and are accessible from the dashboard immediately after the call ends. Audio is captured in stereo where supported, with the patient's voice and the staff member's voice on separate channels to improve transcription accuracy.
+
+## Enabling Call Recording
+
+You can enable recording at the **location level** (applies to all phone numbers in that location) or at the **individual phone number level** (overrides the location default for that number only).
+
+### Enable Recording for a Location
+
+1. Log in to [app.peerlogic.com](https://app.peerlogic.com) and navigate to **Settings → Call Recording**.
+2. Select the location from the Location picker.
+3. Toggle **Automatic Call Recording** to **On** for inbound calls, outbound calls, or both.
+4. Choose whether to play a **caller disclosure announcement** before the call connects. This pre-recorded message informs the caller that the call may be recorded. Enable this for all-party consent states.
+5. Click **Save**.
+
+### Enable Recording for a Specific Phone Number
+
+1. Navigate to **Settings → Phone Numbers**.
+2. Click the phone number you want to configure.
+3. Under **Recording**, select **Override Location Default** and choose the recording mode for this number.
+4. Enable or disable the caller disclosure announcement at the number level if it should differ from the location default.
+5. Click **Save**.
+
+## Compliance: Informing Callers About Recording
+
+Regardless of your state's legal requirements, it is best practice to notify callers that their call may be recorded. Peerlogic provides a configurable disclosure announcement that plays automatically at the start of each call before it connects to your staff.
+
+**To configure the disclosure announcement:**
+
+1. In **Settings → Call Recording**, click **Edit Disclosure Announcement**.
+2. Choose whether to use Peerlogic's default announcement or upload a custom audio file.
+3. Set the announcement to play for **inbound calls**, **outbound calls**, or both.
+4. Save your changes.
+
+The default announcement states: *"This call may be recorded for quality and training purposes."* If your state requires explicit consent (rather than implied consent through continued participation), work with your legal counsel to craft an appropriate disclosure and upload it as a custom audio file.
+
+## Accessing and Downloading Recordings
+
+All recordings are available in the Peerlogic dashboard under **Communications → Call Recordings**.
+
+<Steps>
+  <Step title="Open Call Recordings">
+    Navigate to **Communications → Call Recordings** in the left sidebar. Use the **Location**, **Date Range**, **Phone Number**, and **Direction** (inbound/outbound) filters to narrow the list.
+  </Step>
+  <Step title="Find the recording you need">
+    Each row shows the call date and time, the phone number, call direction, duration, and a transcription snippet. Click any row to expand the full details panel.
+  </Step>
+  <Step title="Play or download the recording">
+    In the details panel, click the **Play** button to listen inline in your browser. Click **Download** to save the MP3 file to your computer. Downloaded files are named with the date, time, and phone number for easy filing.
+  </Step>
+  <Step title="Review the transcription">
+    The full call transcription appears alongside the audio player. Use **Ctrl+F** (or **Cmd+F** on Mac) in the transcription text to search for keywords like a patient name, medication, or procedure discussed during the call.
+  </Step>
+  <Step title="Share or flag a recording">
+    Click **Share** to generate a time-limited, secure link you can send to a colleague for review. Click **Flag** to mark a recording for follow-up — flagged recordings appear in a separate filtered view so nothing falls through the cracks.
+  </Step>
+</Steps>
+
+## Conversational Intelligence and Transcription
+
+Every recorded call is automatically transcribed by Peerlogic's AI engine within minutes of the call ending. Transcriptions power several platform features:
+
+- **Call Summaries** — A brief AI-generated summary of what was discussed, key action items, and patient sentiment.
+- **Keyword Alerts** — Configure alerts to notify a manager when specific words or phrases (such as a competitor name, a complaint keyword, or a specific procedure) appear in a transcript.
+- **Reporting and Analytics** — Call content feeds into the Peerlogic analytics dashboard, surfacing trends in call topics, scheduling conversion rates, and patient concerns across your organization.
+
+To explore these features, navigate to **Insights → Conversational Intelligence** in the dashboard.
+
+## Retention Policies and Storage
+
+Peerlogic stores call recordings and transcripts according to the retention policy configured for your organization.
+
+| Plan | Default Retention |
+|---|---|
+| Standard | 12 months |
+| Professional | 24 months |
+| Enterprise | Configurable (up to unlimited) |
+
+To review or change your retention policy, navigate to **Settings → Data & Storage → Retention Policy**. Shortening the retention period permanently deletes recordings older than the new limit — this action cannot be undone. Extending the period applies to all existing and future recordings.
+
+If you need to retain a specific recording beyond the policy period (for example, a recording related to a patient dispute), use the **Lock** feature on that recording to exempt it from automatic deletion.
+
+## Frequently Asked Questions
+
+<Accordion title="How long are recordings stored?">
+  By default, recordings are stored for 12 months on the Standard plan and 24 months on the Professional plan. Enterprise customers can configure custom retention periods, including unlimited retention. Locked recordings are kept indefinitely regardless of the policy. To check your current retention setting, go to **Settings → Data & Storage → Retention Policy**.
+</Accordion>
+
+<Accordion title="Can I disable recording for specific extensions?">
+  Yes. Navigate to **Settings → Phone Numbers**, select the extension or number you want to exclude, and set its recording override to **Off**. This exempts that number from the location-wide recording setting. Alternatively, if you use on-demand recording, staff can simply choose not to initiate recording for sensitive calls. Note that you cannot selectively disable recording mid-call in automatic mode — if a number is set to automatic, recording starts at the moment the call connects.
+</Accordion>
+
+<Accordion title="Who can access recordings?">
+  Access to call recordings is governed by the role assigned to each Peerlogic user. **Admin** and **Manager** roles can access all recordings for their assigned locations. **Staff** roles can access only their own calls by default. Your organization's Admin can adjust these permissions in **Settings → Team → Roles & Permissions**. Shared links generated with the **Share** feature are accessible to anyone with the link for the duration set at creation (1 day, 7 days, or 30 days), without requiring a Peerlogic login.
+</Accordion>

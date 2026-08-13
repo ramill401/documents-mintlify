@@ -1,0 +1,88 @@
+---
+title: "Set Up the AI Receptionist for Your Practice"
+sidebarTitle: "AI Receptionist"
+description: "Enable Peerlogic's AI Receptionist to automatically answer inbound calls, handle patient questions, and route callers — 24/7 or after hours."
+---
+
+The AI Receptionist is Peerlogic's automated call-answering system, powered by Aimee. When a patient calls your practice, the AI Receptionist picks up the line, greets the caller by your practice name, and guides the conversation — answering common questions, collecting information, scheduling appointments, and transferring to a live staff member when needed. You control exactly when and how the AI Receptionist activates, so you can deploy it in a way that fits your practice's workflow.
+
+## What the AI Receptionist Does
+
+The AI Receptionist handles the full range of routine inbound call tasks that would otherwise occupy your front desk team:
+
+- **Answers common patient questions** — office hours, location, services offered, insurance accepted, and more
+- **Collects patient information** — name, date of birth, reason for visit, and callback number
+- **Schedules, confirms, and cancels appointments** — integrated with your practice management workflows
+- **Manages after-hours calls** — captures messages and sends follow-up texts so no patient is left waiting
+- **Routes calls to the right person** — transfers to a live agent when the request exceeds Aimee's scope or when the patient requests a human
+
+## Enabling the AI Receptionist
+
+Before activating the AI Receptionist, make sure Aimee has been configured with your practice's basic information. Navigate to **Settings > AI Settings > AI Receptionist** in the Peerlogic dashboard to get started.
+
+<Steps>
+  <Step title="Open AI Receptionist Settings">
+    In the Peerlogic dashboard, go to **Settings > AI Settings > AI Receptionist**. You will see a list of all phone numbers associated with your account.
+  </Step>
+  <Step title="Select a Phone Number">
+    Click the phone number on which you want to activate the AI Receptionist. If you manage multiple locations, activate each number separately so you can configure location-specific settings.
+  </Step>
+  <Step title="Choose an Activation Mode">
+    Select when the AI Receptionist should answer calls for this number. See the [Activation Modes](#activation-modes) section below for a description of each option.
+  </Step>
+  <Step title="Assign a Greeting Script">
+    Choose or customize the greeting Aimee uses when she picks up the call. You can use the default Peerlogic greeting or create a practice-specific one under **AI Settings > Responses > Greeting**.
+  </Step>
+  <Step title="Configure Escalation Rules">
+    Set the conditions under which Aimee transfers the call to a live agent. See [Live Agent Handoff](#live-agent-handoff) for details.
+  </Step>
+  <Step title="Save and Activate">
+    Click **Save & Activate**. The AI Receptionist will begin answering calls on the selected number according to your chosen activation mode immediately.
+  </Step>
+</Steps>
+
+## Activation Modes
+
+You can configure the AI Receptionist to operate in one of three modes for each phone number. Choose the mode that best matches how your practice wants to use AI.
+
+| Mode | When Aimee Answers |
+|---|---|
+| **Always On** | Aimee answers every inbound call to this number, all day, every day. |
+| **After Hours** | Aimee answers only when your practice is closed, based on the office hours you have configured. |
+| **Overflow** | Aimee answers when all available agents are busy on other calls. |
+
+You can switch modes at any time from **Settings > AI Settings > AI Receptionist** without deactivating the feature.
+
+<Tip>
+  If you are setting up the AI Receptionist for the first time, start with **After Hours** mode. This lets you test Aimee's performance and refine her responses during off-peak hours without impacting your daytime call experience. Once you are confident in the setup, switch to Overflow or Always On.
+</Tip>
+
+## Live Agent Handoff
+
+Aimee is designed to recognize when a patient needs a real person and transfer the call gracefully. You can configure the conditions that trigger a handoff under **Settings > AI Settings > Escalation Rules**.
+
+Aimee initiates a live agent transfer in the following situations:
+
+- **Patient requests a human** — if the caller says "speak to someone," "talk to a person," or a similar phrase at any point, Aimee immediately begins a warm transfer.
+- **Request exceeds Aimee's scope** — complex billing disputes, clinical questions, and certain sensitive conversations are automatically escalated.
+- **Custom escalation triggers** — you can define specific phrases or topics that always route to a live agent.
+
+During a warm transfer, Aimee stays on the line briefly to introduce the caller and summarize the conversation before connecting to your staff member. If no agent is available, Aimee offers to take a message or send the patient a follow-up text.
+
+<Note>
+  Configure your staff's availability hours in **Settings > Team > Availability** so Aimee knows when live agents are reachable. If no agents are marked available, Aimee defaults to taking a message.
+</Note>
+
+## Testing the AI Receptionist
+
+Before going live, test the AI Receptionist to make sure it sounds and behaves the way you expect.
+
+1. Set the activation mode to **Always On** temporarily on a non-production number, or use the **Preview** feature in the AI Receptionist settings panel.
+2. Call the number from an outside line and walk through common patient scenarios: asking for office hours, requesting an appointment, asking about insurance.
+3. Test the escalation path by saying "I'd like to speak to someone" to confirm the handoff works correctly.
+4. Review the call transcript in **Communications > Call Log** after each test call to verify Aimee's responses were accurate.
+5. Adjust any responses that were unclear or inaccurate under **AI Settings > Responses** before activating on your live number.
+
+<Warning>
+  Always test the emergency escalation script before going live. Call the number and ask about a dental emergency to confirm Aimee provides the correct emergency contact information and does not attempt to schedule a routine appointment in response.
+</Warning>

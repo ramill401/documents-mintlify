@@ -1,0 +1,111 @@
+---
+title: "Send SMS and MMS Messages to Patients"
+sidebarTitle: "SMS & MMS"
+description: "Compose and send individual SMS or MMS messages to patients from the Peerlogic dashboard, track delivery status, and stay compliant with opt-out rules."
+---
+
+Peerlogic lets you send text messages directly to patients from the dashboard without picking up a phone or switching to a third-party app. SMS messages carry plain text, while MMS messages can include images, PDFs, or other files — useful for sending intake forms, post-op instructions, or before-and-after images. Every outbound message is logged on the patient's contact record so your whole team stays informed.
+
+## How SMS and MMS Work in Peerlogic
+
+When you send a message from the dashboard, Peerlogic routes it through your practice's registered 10DLC phone number. The patient receives the message on their mobile device just like any other text. Replies come back into the same thread, visible in the **Conversations** inbox and on the patient's contact profile.
+
+- **SMS** carries text only, up to 160 characters per segment. Longer messages are split into multiple segments automatically and reassembled on the recipient's device.
+- **MMS** supports media attachments alongside text. Use MMS when you need to share a file or image.
+
+<Note>
+  SMS and MMS messages can only be sent to contacts with a valid U.S. or Canadian mobile phone number on file. Landline numbers will result in a failed delivery.
+</Note>
+
+## Send an Individual Message to a Patient
+
+Use the following steps to send a one-off message to a specific patient from the Peerlogic dashboard.
+
+<Steps>
+  <Step title="Open the patient's contact record">
+    Navigate to **Contacts** in the left sidebar and search for the patient by name or phone number. Click their name to open the contact record.
+  </Step>
+  <Step title="Open the message composer">
+    Click **Send Message** near the top of the contact record. The message composer panel opens on the right side of the screen.
+  </Step>
+  <Step title="Select SMS or MMS">
+    Choose **SMS** for a text-only message. Choose **MMS** if you want to attach an image or file. The composer switches to show an attachment field when MMS is selected.
+  </Step>
+  <Step title="Compose your message">
+    Type your message in the text field. The character counter below the field shows the current length and the number of segments the message will use. Keep messages concise to minimize segment usage.
+  </Step>
+  <Step title="Attach a file (MMS only)">
+    Click the **paperclip icon** to attach a file. Select the file from your computer and confirm it meets the size and format requirements listed below.
+  </Step>
+  <Step title="Send the message">
+    Review your message, then click **Send**. The message appears in the conversation thread immediately and the status updates as delivery confirmation arrives from the carrier.
+  </Step>
+</Steps>
+
+## MMS Attachments
+
+MMS messaging lets you deliver files directly to a patient's phone without requiring them to log into a portal.
+
+| Property | Limit |
+|---|---|
+| Maximum file size | 5 MB per message |
+| Supported image formats | JPG, PNG, GIF |
+| Supported document formats | PDF |
+| Maximum attachments per message | 1 |
+
+<Tip>
+  Use MMS to send patient intake forms or post-procedure care instructions right after an appointment is booked. Patients receive the document instantly and don't need to create an account to view it.
+</Tip>
+
+## Message Status
+
+After you send a message, Peerlogic displays a status indicator on each message in the conversation thread.
+
+| Status | Meaning |
+|---|---|
+| **Sent** | The message has left Peerlogic and is in transit with the carrier. |
+| **Delivered** | The carrier confirmed the message reached the recipient's device. |
+| **Failed** | The message could not be delivered. Common causes: invalid number, carrier rejection, or the contact's number is a landline. |
+| **Opted Out** | The contact has replied STOP or was manually marked as opted out. No further messages can be sent to this contact. |
+
+If a message shows **Failed**, open the contact record and verify the phone number. Correct any formatting errors and attempt to resend. If the failure persists, the number may not be a valid mobile number.
+
+## Character Limits and Message Segments
+
+Carriers divide long SMS messages into segments of 160 characters each (or 153 characters when Unicode characters such as emoji are used). Peerlogic's message composer displays a live character count and segment count as you type.
+
+- **1 segment:** up to 160 characters (standard GSM characters)
+- **2 segments:** 161–306 characters
+- **Each additional segment:** adds 153 characters of capacity
+
+Most carriers deliver multi-segment messages seamlessly, but each segment is billed separately. Keep routine patient messages under 160 characters where possible to minimize costs.
+
+<Note>
+  Emoji and special characters (accented letters, curly quotes, etc.) switch the message to Unicode encoding, which reduces the per-segment character limit to 70 characters for a single segment and 67 for multi-segment messages. The composer warns you when your message switches to Unicode encoding.
+</Note>
+
+## Compliance {#compliance}
+
+Peerlogic's messaging system is designed to keep your practice compliant with carrier requirements and applicable communications regulations.
+
+### 10DLC Registration
+
+A2P (Application-to-Person) messaging in the United States requires that your business phone number be registered through the 10DLC (10-digit long code) system. Peerlogic handles the registration process on your behalf as part of onboarding. Until registration is complete, outbound message throughput is limited and some carriers may block delivery entirely.
+
+Contact **Peerlogic Support** to initiate or check the status of your 10DLC registration.
+
+### Opt-Out Handling
+
+<Warning>
+  Never send marketing or promotional messages to patients who have opted out of messaging. Doing so violates carrier policies, may breach applicable law, and can result in your practice's number being blocked or deregistered. Peerlogic automatically blocks outbound messages to opted-out contacts, but always audit your contact lists before launching a new campaign.
+</Warning>
+
+Opt-outs are handled automatically:
+
+- **Inbound STOP keyword:** When a patient replies STOP (or STOP ALL, UNSUBSCRIBE, CANCEL, END, or QUIT), Peerlogic immediately marks the contact as opted out and no further messages are sent from any channel.
+- **Manual opt-out:** Staff can mark a contact as opted out from the contact record at any time.
+- **Opt-back-in:** A patient can re-opt in by texting START to your practice number. Peerlogic restores messaging eligibility automatically.
+
+### Do-Not-Contact Lists
+
+In addition to individual opt-outs, you can upload a do-not-contact list under **Settings → Messaging → Compliance**. Any phone number on this list is treated as opted out across all message types and campaigns.

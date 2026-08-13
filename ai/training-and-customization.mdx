@@ -1,0 +1,110 @@
+---
+title: "Train Aimee with Practice-Specific Knowledge"
+sidebarTitle: "Training & Customization"
+description: "Add your practice's unique information to Aimee's knowledge base — providers, services, insurance, and FAQs — so she gives patients accurate answers every time."
+---
+
+Out of the box, Aimee understands general dental workflows and common patient questions. But she performs at her best when she knows the details specific to your practice — your team of providers, the services you offer, the insurance plans you accept, and the policies that make your office unique. Adding this information to Aimee's knowledge base is called training, and it is one of the most impactful things you can do to improve the quality of every patient interaction.
+
+## Why Training Matters
+
+Without practice-specific training, Aimee can only give patients general information. With it, she can answer questions like *"Does Dr. Nguyen have any morning openings this week?"* or *"Do you accept Delta Dental Premier?"* with accurate, confident responses. The more your practice's knowledge is reflected in Aimee's training data, the fewer calls she will need to escalate to a live agent — and the more time your front desk team reclaims each day.
+
+## What You Can Add to Aimee's Knowledge Base
+
+Peerlogic supports a wide range of practice-specific knowledge inputs. You can add and update any of the following at any time:
+
+<CardGroup cols={2}>
+  <Card title="Office Hours & Locations" icon="clock">
+    Regular hours, holiday hours, and location-specific schedules for practices with multiple sites.
+  </Card>
+  <Card title="Services Offered" icon="tooth">
+    A full list of the dental services your practice provides, including descriptions patients can understand.
+  </Card>
+  <Card title="Provider Profiles" icon="user-doctor">
+    Names, specialties, credentials, and availability details for each provider at your practice.
+  </Card>
+  <Card title="Insurance Plans" icon="file-invoice-dollar">
+    The specific insurance plans and networks your practice accepts, including any plan-level nuances.
+  </Card>
+  <Card title="Pricing FAQs" icon="circle-dollar-to-slot">
+    Common cost questions and general pricing information for services patients frequently ask about.
+  </Card>
+  <Card title="Practice Policies" icon="clipboard-list">
+    Cancellation policies, new patient intake requirements, and any other office-specific rules.
+  </Card>
+</CardGroup>
+
+## How to Upload or Enter Practice Knowledge
+
+Training data is managed in **Dashboard > AI Settings > Training**. You can add information in two ways:
+
+**Manual entry** — Use the structured forms in the Training panel to enter office hours, provider names, services, and insurance plans field by field. This method is best for well-organized, structured information.
+
+**Document upload** — Upload a PDF, Word document, or plain text file containing your practice information (for example, a new patient welcome packet or a provider bio page). Peerlogic's AI will parse the document and extract relevant knowledge for review.
+
+Both methods route new training data through a review process before Aimee starts using it in live conversations.
+
+## Review and Approval Process
+
+Peerlogic validates all new training data before it becomes active. This review step protects your patients from receiving inaccurate information and ensures that uploaded documents are parsed correctly.
+
+Here is what happens after you submit new training data:
+
+1. **Automatic validation** — Peerlogic's system scans for obvious formatting issues, duplicate entries, or conflicting information.
+2. **Human review (for document uploads)** — Uploaded documents are reviewed by the Peerlogic onboarding team to confirm accurate extraction. This typically takes one business day.
+3. **Approval notification** — You receive an in-dashboard notification and email when the training data is approved and active.
+4. **Staged rollout** — New training data is applied to a small percentage of interactions first so you can review call transcripts before full activation.
+
+You can check the status of pending training submissions at any time under **AI Settings > Training > Pending Review**.
+
+<Note>
+  Manually entered structured data (office hours, provider names, insurance plans entered through forms) is approved automatically and typically activates within minutes. Document uploads require human review and may take up to one business day.
+</Note>
+
+## Adding a New Provider to Aimee's Knowledge Base
+
+When you bring a new provider on board, add them to Aimee's knowledge base so she can answer patient questions about the new team member right away.
+
+<Steps>
+  <Step title="Go to the Provider Training Panel">
+    In the Peerlogic dashboard, navigate to **AI Settings > Training > Providers** and click **+ Add Provider**.
+  </Step>
+  <Step title="Enter Provider Details">
+    Fill in the provider's full name, credentials (DDS, DMD, RDH, etc.), clinical specialties, and a brief patient-facing bio. Include any details patients commonly ask about — for example, whether the provider sees pediatric patients or specializes in implants.
+  </Step>
+  <Step title="Set Availability Information">
+    Enter the days and hours the provider is typically available. If this changes week to week, leave the scheduling field blank — Aimee will defer to real-time availability from your practice management integration instead.
+  </Step>
+  <Step title="Add Pronunciation (Voice Calls)">
+    If the provider's name has a non-obvious pronunciation, add a phonetic spelling in the **Pronunciation** field. Aimee will use this when saying the provider's name aloud during phone calls.
+  </Step>
+  <Step title="Submit for Activation">
+    Click **Save & Submit**. The provider record will pass through automatic validation and be active in Aimee's knowledge base within minutes.
+  </Step>
+</Steps>
+
+## Keeping Aimee Up to Date
+
+Aimee's knowledge is only as current as the information you provide. Whenever your practice makes changes — new services, updated hours, a change in accepted insurance plans, or a provider departure — update Aimee's training data promptly so patients receive accurate information.
+
+A few situations that should always trigger a training update:
+
+- A provider joins or leaves the practice
+- Your office hours change seasonally or permanently
+- You start or stop accepting a major insurance plan
+- You add or discontinue a service
+- Your cancellation or new patient policy changes
+
+You can update any training record by navigating to **AI Settings > Training**, selecting the relevant category, and editing the entry directly. Changes to structured records activate automatically; uploaded document replacements go through the standard review process.
+
+<Tip>
+  Make it a habit to review Aimee's call transcripts in **Communications > Call Log** at least once a month. Filter for calls where Aimee escalated to a live agent or took a message — these often reveal questions patients are asking that Aimee is not yet trained to answer. Each gap you find is an opportunity to add a custom FAQ or expand your training data, directly reducing your staff's call volume over time.
+</Tip>
+
+## Ongoing Training Best Practices
+
+- **Start with the high-frequency questions.** Review a sample of recent call recordings and identify the top 10 questions patients ask most often. Make sure every one of those has a clear, accurate answer in Aimee's training data.
+- **Use patient-friendly language.** Write service descriptions and provider bios the way a patient would read them, not the way a clinician would write them. Avoid excessive jargon.
+- **Keep insurance information current.** Insurance plan participation changes are one of the most common sources of patient frustration. Update Aimee's insurance training any time your credentialing status changes.
+- **Test after every update.** After adding or modifying training data, call or text your practice number and ask Aimee about the updated topic to confirm she is using the new information correctly.

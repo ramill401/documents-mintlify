@@ -1,0 +1,98 @@
+---
+title: "Configure Aimee's Responses and Scripts"
+sidebarTitle: "AI Responses"
+description: "Customize what Aimee says across every patient interaction — edit built-in response categories, add custom FAQs, set tone, and use dynamic variables."
+---
+
+Aimee's responses are fully configurable, giving you control over exactly what patients hear and read when they interact with your practice through AI. Every response category — from how Aimee greets callers to what she says about emergencies — can be tailored to match your practice's voice, policies, and patient communication standards. You manage all of this in one place: **Dashboard > AI Settings > Responses**.
+
+## Navigating to Response Settings
+
+To access Aimee's response configuration, go to **Dashboard > AI Settings > Responses** in the Peerlogic dashboard. The Responses page is organized into built-in categories and a custom FAQ section. Changes you save here apply immediately to both voice and SMS interactions.
+
+## Built-In Response Categories
+
+Peerlogic provides a set of pre-built response categories that cover the most common patient inquiries. Each category contains a default response that works out of the box, and every one can be edited to reflect your practice's specific information.
+
+| Category | What It Covers |
+|---|---|
+| **Greeting** | How Aimee introduces herself when answering a call or starting a text conversation |
+| **Hours & Location** | Office hours, address, directions, and parking information |
+| **Services** | Dental services your practice offers |
+| **Insurance** | Accepted insurance plans and general insurance FAQs |
+| **Scheduling** | How to book, confirm, reschedule, or cancel appointments |
+| **Emergencies** | What patients should do in a dental emergency |
+
+To edit a built-in response, click the category name, update the text in the editor, and click **Save**. Aimee will use your updated response immediately.
+
+## Editing and Customizing Responses
+
+Each response category uses a rich text editor that supports plain language scripts. When writing your responses, keep the following in mind:
+
+- Write responses as complete, natural sentences the way you would want a staff member to speak to a patient.
+- Keep individual responses focused — Aimee delivers them conversationally, so shorter, clear statements work better than long paragraphs.
+- Use the **Preview** button in the editor to hear how Aimee will read the response aloud during a phone call.
+
+<Tip>
+  Read your responses out loud before saving them. If a sentence sounds awkward when spoken, it will sound awkward to callers. Aimee's voice delivery is natural, but she works best with scripts written for speech rather than formal written communication.
+</Tip>
+
+## Adding Custom FAQ Responses
+
+In addition to the built-in categories, you can add as many custom question-and-answer pairs as your practice needs. Custom FAQs are ideal for questions that are specific to your location, patient population, or service offerings.
+
+<Steps>
+  <Step title="Open the Custom FAQ Editor">
+    Go to **Dashboard > AI Settings > Responses**, then scroll to the **Custom FAQs** section and click **+ Add FAQ**.
+  </Step>
+  <Step title="Enter the Patient Question">
+    Type the question as a patient would naturally ask it — for example, *"Do you offer teeth whitening?"* or *"Is there parking at your office?"* You can add multiple phrasing variations to help Aimee recognize the question even when patients word it differently.
+  </Step>
+  <Step title="Write Aimee's Response">
+    Enter the answer you want Aimee to give. Use plain, conversational language. Include any relevant details — for example, if you offer whitening, mention whether it is in-office, take-home, or both.
+  </Step>
+  <Step title="Assign a Category (Optional)">
+    Optionally tag the FAQ with an existing category (for example, Services or Scheduling) to help keep your response library organized.
+  </Step>
+  <Step title="Save and Activate">
+    Click **Save**. The new FAQ is immediately active — Aimee will use this response the next time a patient asks a matching question.
+  </Step>
+</Steps>
+
+## Setting Tone and Personality
+
+Aimee's communication style can be adjusted to match your practice's brand. In **AI Settings > Responses > Tone**, choose from the following settings:
+
+<Tabs>
+  <Tab title="Friendly">
+    Aimee uses a warm, conversational tone with natural language. This is the recommended setting for most general and family dental practices. Example: *"Great question! We accept most major PPO plans — let me give you the details."*
+  </Tab>
+  <Tab title="Professional">
+    Aimee uses a polished, formal tone suited to specialist or high-end cosmetic practices. Example: *"We accept a number of preferred provider plans. I would be happy to provide more specific information."*
+  </Tab>
+  <Tab title="Custom">
+    Write a tone description in your own words and Aimee will adapt her style accordingly. For example: *"Warm but efficient — minimal small talk, get to the point quickly, always end with an offer to help further."*
+  </Tab>
+</Tabs>
+
+## Using Variables in Responses
+
+Peerlogic supports dynamic variables that automatically populate with your practice's information at the time of each interaction. Insert variables into any response using curly braces:
+
+| Variable | What It Inserts |
+|---|---|
+| `{practice_name}` | Your practice's name as configured in Account Settings |
+| `{phone_number}` | The main phone number for your practice or location |
+| `{hours}` | Your configured office hours for the current location |
+| `{address}` | Your practice's street address |
+| `{provider_name}` | The name of the patient's assigned provider (if available) |
+
+**Example usage:**
+
+> *"Thank you for calling {practice_name}. Our office is open {hours}. You can also reach us at {phone_number}."*
+
+Variables are resolved in real time, so if you update your office hours in **Settings > Practice Info**, responses using `{hours}` reflect the change automatically — no need to edit every individual response.
+
+<Warning>
+  Keep your emergency response accurate and up to date at all times. The **Emergencies** response category should always include a specific phone number patients can call for urgent dental care. Do not use the `{phone_number}` variable in the emergency script unless that number is monitored 24/7 — use a dedicated emergency line or after-hours answering service number instead. Outdated or incorrect emergency instructions can put patients at risk.
+</Warning>

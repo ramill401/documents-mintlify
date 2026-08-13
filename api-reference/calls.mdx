@@ -1,0 +1,252 @@
+---
+title: "Calls API — List and Retrieve Call Records"
+sidebarTitle: "Calls"
+description: "Use the Peerlogic Calls API to list call records with filtering and pagination, or retrieve a single call with its full transcript."
+---
+
+The Calls API gives you access to every inbound and outbound call processed by Peerlogic, including metadata, AI-determined outcomes, recording URLs, and word-level transcripts. You can filter calls by date range, location, direction, and outcome to build reporting dashboards, trigger follow-up workflows, or feed data into your practice management system.
+
+---
+
+## GET /calls
+
+Retrieve a paginated list of call records. You can narrow results using any combination of the query parameters below.
+
+### Query Parameters
+
+<ParamField query="start_date" type="string">
+  Filter calls that started on or after this timestamp. Must be a valid ISO 8601 UTC string, for example `2024-06-01T00:00:00Z`.
+</ParamField>
+
+<ParamField query="end_date" type="string">
+  Filter calls that started before or at this timestamp. Must be a valid ISO 8601 UTC string, for example `2024-06-30T23:59:59Z`.
+</ParamField>
+
+<ParamField query="location_id" type="string">
+  Filter calls associated with a specific Peerlogic location. Use the location's ID as shown in your dashboard.
+</ParamField>
+
+<ParamField query="direction" type="string">
+  Filter by call direction. Accepted values: `inbound`, `outbound`.
+</ParamField>
+
+<ParamField query="outcome" type="string">
+  Filter by the AI-determined call outcome. Accepted values: `appointment_booked`, `appointment_cancelled`, `voicemail`, `callback_requested`, `missed`, `other`.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Pagination cursor returned as `next_cursor` from a previous response. Omit to start from the first page.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="25">
+  Number of records to return per page. Minimum `1`, maximum `100`.
+</ParamField>
+
+### Request Example
+
+```bash
+curl -X GET "https://api.peerlogic.com/v1/calls?direction=inbound&outcome=appointment_booked&start_date=2024-06-01T00:00:00Z&end_date=2024-06-30T23:59:59Z&limit=25" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+### Response Fields
+
+<ResponseField name="data" type="array">
+  An array of call objects.
+
+  <Expandable title="Call object fields">
+    <ResponseField name="id" type="string">
+      Unique identifier for the call, prefixed with `call_`.
+    </ResponseField>
+    <ResponseField name="direction" type="string">
+      Direction of the call: `inbound` or `outbound`.
+    </ResponseField>
+    <ResponseField name="from" type="string">
+      The E.164-formatted phone number that originated the call.
+    </ResponseField>
+    <ResponseField name="to" type="string">
+      The E.164-formatted phone number that received the call.
+    </ResponseField>
+    <ResponseField name="duration_seconds" type="integer">
+      Total call duration in seconds, from answer to hangup.
+    </ResponseField>
+    <ResponseField name="outcome" type="string">
+      AI-determined outcome of the call. One of `appointment_booked`, `appointment_cancelled`, `voicemail`, `callback_requested`, `missed`, or `other`.
+    </ResponseField>
+    <ResponseField name="started_at" type="string">
+      ISO 8601 UTC timestamp of when the call began.
+    </ResponseField>
+    <ResponseField name="recording_url" type="string">
+      Pre-signed URL to the call recording audio file (MP3). URLs expire after 24 hours.
+    </ResponseField>
+    <ResponseField name="transcript_url" type="string">
+      URL to retrieve the full transcript for this call via `GET /calls/{id}`.
+    </ResponseField>
+    <ResponseField name="location_id" type="string">
+      The Peerlogic location ID associated with this call.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="next_cursor" type="string | null">
+  Cursor to pass as the `cursor` query parameter to retrieve the next page. `null` when there are no more results.
+</ResponseField>
+
+<ResponseField name="limit" type="integer">
+  The page size used for this response.
+</ResponseField>
+
+### Response Example
+
+```json
+{
+  "data": [
+    {
+      "id": "call_01HX1234ABCDEF",
+      "direction": "inbound",
+      "from": "+16025550192",
+      "to": "+16025550148",
+      "duration_seconds": 187,
+      "outcome": "appointment_booked",
+      "started_at": "2024-06-15T14:30:00Z",
+      "recording_url": "https://recordings.peerlogic.com/call_01HX1234ABCDEF.mp3",
+      "transcript_url": "https://api.peerlogic.com/v1/calls/call_01HX1234ABCDEF",
+      "location_id": "loc_01HXABC123"
+    },
+    {
+      "id": "call_01HX5678GHIJKL",
+      "direction": "inbound",
+      "from": "+16025550307",
+      "to": "+16025550148",
+      "duration_seconds": 94,
+      "outcome": "appointment_booked",
+      "started_at": "2024-06-15T11:15:00Z",
+      "recording_url": "https://recordings.peerlogic.com/call_01HX5678GHIJKL.mp3",
+      "transcript_url": "https://api.peerlogic.com/v1/calls/call_01HX5678GHIJKL",
+      "location_id": "loc_01HXABC123"
+    }
+  ],
+  "next_cursor": "cur_01HXYZ9876ABCD",
+  "limit": 25
+}
+```
+
+---
+
+## GET /calls/{id}
+
+Retrieve the full details of a single call, including its AI-generated transcript broken down by speaker turn.
+
+### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the call to retrieve. Example: `call_01HX1234ABCDEF`.
+</ParamField>
+
+### Request Example
+
+```bash
+curl -X GET "https://api.peerlogic.com/v1/calls/call_01HX1234ABCDEF" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+### Response Fields
+
+<ResponseField name="id" type="string">
+  Unique identifier for the call.
+</ResponseField>
+
+<ResponseField name="direction" type="string">
+  Direction of the call: `inbound` or `outbound`.
+</ResponseField>
+
+<ResponseField name="from" type="string">
+  E.164-formatted originating phone number.
+</ResponseField>
+
+<ResponseField name="to" type="string">
+  E.164-formatted destination phone number.
+</ResponseField>
+
+<ResponseField name="duration_seconds" type="integer">
+  Total call duration in seconds.
+</ResponseField>
+
+<ResponseField name="outcome" type="string">
+  AI-determined call outcome.
+</ResponseField>
+
+<ResponseField name="started_at" type="string">
+  ISO 8601 UTC timestamp when the call started.
+</ResponseField>
+
+<ResponseField name="recording_url" type="string">
+  Pre-signed URL to the MP3 recording. Expires after 24 hours.
+</ResponseField>
+
+<ResponseField name="location_id" type="string">
+  Peerlogic location ID for this call.
+</ResponseField>
+
+<ResponseField name="transcript" type="array">
+  An ordered array of transcript segments, one per speaker turn.
+
+  <Expandable title="Transcript segment fields">
+    <ResponseField name="speaker" type="string">
+      Identified speaker role. Either `agent` (the staff member or AI) or `caller` (the patient or external party).
+    </ResponseField>
+    <ResponseField name="text" type="string">
+      The transcribed text for this turn.
+    </ResponseField>
+    <ResponseField name="timestamp" type="string">
+      ISO 8601 UTC timestamp indicating when this segment began within the call.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Response Example
+
+```json
+{
+  "id": "call_01HX1234ABCDEF",
+  "direction": "inbound",
+  "from": "+16025550192",
+  "to": "+16025550148",
+  "duration_seconds": 187,
+  "outcome": "appointment_booked",
+  "started_at": "2024-06-15T14:30:00Z",
+  "recording_url": "https://recordings.peerlogic.com/call_01HX1234ABCDEF.mp3",
+  "location_id": "loc_01HXABC123",
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Thank you for calling Sunrise Dental, this is Maria speaking. How can I help you today?",
+      "timestamp": "2024-06-15T14:30:03Z"
+    },
+    {
+      "speaker": "caller",
+      "text": "Hi, I'd like to schedule a cleaning appointment for next week if possible.",
+      "timestamp": "2024-06-15T14:30:09Z"
+    },
+    {
+      "speaker": "agent",
+      "text": "Absolutely! I have availability on Tuesday the 18th at 10 AM or Thursday the 20th at 2 PM. Which works better for you?",
+      "timestamp": "2024-06-15T14:30:16Z"
+    },
+    {
+      "speaker": "caller",
+      "text": "Thursday at 2 works great.",
+      "timestamp": "2024-06-15T14:30:24Z"
+    },
+    {
+      "speaker": "agent",
+      "text": "Perfect! I've got you booked for Thursday, June 20th at 2 PM. Can I get your name and date of birth to confirm the appointment?",
+      "timestamp": "2024-06-15T14:30:28Z"
+    }
+  ]
+}
+```
+
+<Note>
+  Recording URLs are pre-signed and expire after **24 hours**. If you need persistent access to recordings, download and store them in your own infrastructure shortly after retrieval.
+</Note>

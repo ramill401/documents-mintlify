@@ -1,0 +1,145 @@
+---
+title: "Enable Two-Way Texting with Patients"
+sidebarTitle: "Two-Way Texting"
+description: "Manage inbound patient text conversations in Peerlogic's Conversations inbox, assign threads to staff, and let Aimee AI handle routine replies automatically."
+---
+
+Two-way texting turns your practice's phone number into a real conversation channel. Instead of a one-way broadcast, patients can reply to any message they receive — whether it came from a staff member or an automated campaign — and their response lands directly in Peerlogic's **Conversations** inbox. Your team replies from the dashboard without exposing personal mobile numbers, and every exchange is logged automatically on the patient's contact record.
+
+## The Conversations Inbox
+
+The **Conversations** inbox is the central hub for all inbound patient messages. Navigate to **Messaging → Conversations** in the left sidebar to open it.
+
+<CardGroup cols={2}>
+  <Card title="All Conversations" icon="inbox">
+    See every open thread across the practice, regardless of which team member it's assigned to.
+  </Card>
+  <Card title="My Conversations" icon="user">
+    Filter to threads assigned specifically to you so you can focus on your own queue.
+  </Card>
+  <Card title="Unassigned" icon="circle-question">
+    View threads that haven't been assigned to a team member yet — a good place to check when coverage is low.
+  </Card>
+  <Card title="Resolved" icon="circle-check">
+    Access closed conversations for reference or audit without cluttering the active queue.
+  </Card>
+</CardGroup>
+
+Each conversation in the inbox shows the patient's name, their most recent message, the time it arrived, and an assignment indicator. Unread messages are highlighted so nothing gets overlooked during a busy shift.
+
+## Assigning Conversations to Team Members
+
+Assigning a conversation ensures one person owns the response and prevents two staff members from accidentally replying to the same patient at the same time.
+
+<Steps>
+  <Step title="Open the conversation">
+    Click on any conversation in the inbox to open the full thread.
+  </Step>
+  <Step title="Click Assign">
+    In the conversation header, click the **Assign** button (person icon). A dropdown lists all active team members.
+  </Step>
+  <Step title="Select a team member">
+    Choose the team member responsible for following up. The conversation moves to their **My Conversations** queue and they receive a notification.
+  </Step>
+  <Step title="Reassign or unassign as needed">
+    If a team member is unavailable, use the same dropdown to reassign the thread to another colleague or return it to the **Unassigned** queue.
+  </Step>
+</Steps>
+
+## Reply to a Patient Message
+
+<Steps>
+  <Step title="Open the conversation">
+    In **Messaging → Conversations**, click the patient thread you want to respond to.
+  </Step>
+  <Step title="Review the conversation history">
+    Read through previous messages in the thread to understand the context before composing your reply.
+  </Step>
+  <Step title="Select or type your response">
+    Click inside the reply box at the bottom of the thread. Type a custom message or insert a canned response (see the section below) using the **Templates** button.
+  </Step>
+  <Step title="Attach a file (optional)">
+    Click the paperclip icon to attach an image or PDF if the patient has requested a document. This converts the message to MMS automatically.
+  </Step>
+  <Step title="Send your reply">
+    Click **Send**. Your message appears in the thread and the patient receives it on their device within seconds.
+  </Step>
+  <Step title="Resolve the conversation">
+    Once the exchange is complete, click **Resolve** to close the thread. Resolved conversations move out of the active queue but remain searchable in **Resolved**.
+  </Step>
+</Steps>
+
+## Canned Responses and Message Templates
+
+Canned responses are pre-written reply snippets that staff can insert into any conversation with a single click. They save time on repetitive replies, reduce the chance of typos in important instructions, and help every team member communicate with a consistent, professional voice.
+
+<Tip>
+  Use canned responses for your most common replies — appointment confirmation acknowledgments, directions to the office, parking instructions, insurance inquiry hold messages, and after-hours responses. Standardizing these messages reduces compliance risk and ensures patients always receive accurate information regardless of who's on the front desk.
+</Tip>
+
+**To create a canned response:**
+
+1. Go to **Settings → Messaging → Canned Responses**.
+2. Click **New Canned Response**.
+3. Give the response a short internal name (e.g., "Directions – Main Office") and write the message text.
+4. Optionally insert personalization tokens such as `{patient_first_name}` or `{practice_name}` so the response fills in patient-specific details when inserted.
+5. Click **Save**.
+
+**To use a canned response in a conversation:**
+
+In the reply box, click the **Templates** button (lightning bolt icon) or type `/` to trigger the quick-search. Start typing the canned response name, select it from the list, and the text populates the reply field. Edit as needed before sending.
+
+## How Aimee Handles Inbound Texts
+
+Aimee, Peerlogic's AI, can monitor the Conversations inbox and respond to common patient inquiries automatically — without a staff member needing to type a single word.
+
+<Tabs>
+  <Tab title="What Aimee Handles">
+    Aimee is trained to respond to routine requests, including:
+
+    - Appointment confirmations and rescheduling requests
+    - General practice hours and location questions
+    - Requests to be called back
+    - Post-visit check-in acknowledgments
+    - Standard FAQ responses your practice has configured
+
+    Aimee's responses are drawn from your practice's configured knowledge base and response templates, so the tone and accuracy stay consistent with your brand.
+  </Tab>
+  <Tab title="When Aimee Escalates to Staff">
+    Aimee automatically escalates a conversation to a human team member when:
+
+    - The patient's message contains urgent language (e.g., pain, emergency, bleeding)
+    - The request falls outside Aimee's configured response library
+    - The patient explicitly asks to speak with a person
+    - Aimee has attempted a reply twice without resolving the patient's question
+
+    Escalated conversations appear at the top of the **Unassigned** queue and are flagged with a yellow indicator so staff can prioritize them.
+  </Tab>
+  <Tab title="Configuring Aimee">
+    Adjust Aimee's behavior under **Settings → Aimee → Messaging**:
+
+    - **Enable/disable** Aimee for inbound SMS handling
+    - **Set response delay** — add a short delay (e.g., 30 seconds) so responses feel natural rather than instant
+    - **Define escalation triggers** — add keywords or phrases that always route to a human
+    - **Review response templates** — edit the messages Aimee sends for each scenario
+  </Tab>
+</Tabs>
+
+## Staff Notifications for Inbound Messages
+
+Staff should know immediately when a patient texts in, especially during busy office hours.
+
+Peerlogic sends notifications through the following channels:
+
+| Notification Type | When It Triggers |
+|---|---|
+| **In-app badge** | Any new inbound message; visible on the Messaging icon in the left sidebar |
+| **Browser push notification** | New message in the Unassigned queue or a thread assigned to you (requires browser permission) |
+| **Email notification** | New message assigned to you when you're logged out (configured per user under profile settings) |
+| **Mobile app push** | New inbound message on any active conversation (requires the Peerlogic mobile app) |
+
+To configure your personal notification preferences, go to your **Profile → Notifications** and choose which channels you want enabled.
+
+<Note>
+  If Aimee is enabled for inbound messaging, staff notifications for Aimee-handled conversations are suppressed until Aimee escalates the thread. This prevents unnecessary interruptions for routine exchanges Aimee resolves on its own.
+</Note>

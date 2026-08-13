@@ -1,0 +1,305 @@
+---
+title: "Contacts API — Manage Patient Records"
+sidebarTitle: "Contacts"
+description: "Use the Peerlogic Contacts API to list, retrieve, and upsert patient contact records across your dental organization's locations."
+---
+
+The Contacts API lets you manage the patient records that Peerlogic uses to match calls and messages to known individuals. You can list and search contacts, retrieve a single patient's full record, and create or update contacts via a phone-number-based upsert — making it straightforward to keep Peerlogic in sync with your practice management system.
+
+---
+
+## GET /contacts
+
+Retrieve a paginated list of contacts. You can search by name, phone number, or email address to find specific patients.
+
+### Query Parameters
+
+<ParamField query="name" type="string">
+  Filter contacts by name using a case-insensitive partial match against first name, last name, or full name. For example, `name=sarah` matches "Sarah Johnson" and "Sarah Lee".
+</ParamField>
+
+<ParamField query="phone" type="string">
+  Filter by exact phone number in E.164 format, for example `+16025550192`.
+</ParamField>
+
+<ParamField query="email" type="string">
+  Filter by exact email address match, for example `sarah.johnson@email.com`.
+</ParamField>
+
+<ParamField query="location_id" type="string">
+  Filter contacts associated with a specific Peerlogic location.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Pagination cursor returned as `next_cursor` from a previous response.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="25">
+  Number of contacts to return per page. Minimum `1`, maximum `100`.
+</ParamField>
+
+### Request Example
+
+```bash
+curl -X GET "https://api.peerlogic.com/v1/contacts?name=johnson&limit=10" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+### Response Fields
+
+<ResponseField name="data" type="array">
+  An array of contact objects.
+
+  <Expandable title="Contact object fields">
+    <ResponseField name="id" type="string">
+      Unique identifier for the contact, prefixed with `con_`.
+    </ResponseField>
+    <ResponseField name="first_name" type="string">
+      Contact's first name.
+    </ResponseField>
+    <ResponseField name="last_name" type="string">
+      Contact's last name.
+    </ResponseField>
+    <ResponseField name="phone" type="string">
+      E.164-formatted primary phone number.
+    </ResponseField>
+    <ResponseField name="email" type="string | null">
+      Email address, or `null` if not provided.
+    </ResponseField>
+    <ResponseField name="date_of_birth" type="string | null">
+      Date of birth in `YYYY-MM-DD` format, or `null` if not provided.
+    </ResponseField>
+    <ResponseField name="opted_in" type="boolean">
+      Whether the contact has opted in to receive SMS messages. `true` if opted in, `false` if opted out.
+    </ResponseField>
+    <ResponseField name="location_id" type="string | null">
+      The Peerlogic location this contact is primarily associated with.
+    </ResponseField>
+    <ResponseField name="created_at" type="string">
+      ISO 8601 UTC timestamp when the contact was first created in Peerlogic.
+    </ResponseField>
+    <ResponseField name="updated_at" type="string">
+      ISO 8601 UTC timestamp of the most recent update to this contact.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="next_cursor" type="string | null">
+  Cursor to retrieve the next page of results. `null` when no more pages exist.
+</ResponseField>
+
+<ResponseField name="limit" type="integer">
+  The page size used for this response.
+</ResponseField>
+
+### Response Example
+
+```json
+{
+  "data": [
+    {
+      "id": "con_01HXPATIENT99",
+      "first_name": "Sarah",
+      "last_name": "Johnson",
+      "phone": "+16025550192",
+      "email": "sarah.johnson@email.com",
+      "date_of_birth": "1988-04-22",
+      "opted_in": true,
+      "location_id": "loc_01HXABC123",
+      "created_at": "2023-11-05T08:00:00Z",
+      "updated_at": "2024-06-10T14:22:00Z"
+    },
+    {
+      "id": "con_01HXPATIENT42",
+      "first_name": "Michael",
+      "last_name": "Johnson",
+      "phone": "+16025550377",
+      "email": null,
+      "date_of_birth": "1975-09-14",
+      "opted_in": false,
+      "location_id": "loc_01HXABC123",
+      "created_at": "2024-01-18T10:45:00Z",
+      "updated_at": "2024-01-18T10:45:00Z"
+    }
+  ],
+  "next_cursor": null,
+  "limit": 10
+}
+```
+
+---
+
+## GET /contacts/{id}
+
+Retrieve the full record for a single contact by their unique ID.
+
+### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the contact to retrieve. Example: `con_01HXPATIENT99`.
+</ParamField>
+
+### Request Example
+
+```bash
+curl -X GET "https://api.peerlogic.com/v1/contacts/con_01HXPATIENT99" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+### Response Example
+
+```json
+{
+  "id": "con_01HXPATIENT99",
+  "first_name": "Sarah",
+  "last_name": "Johnson",
+  "phone": "+16025550192",
+  "email": "sarah.johnson@email.com",
+  "date_of_birth": "1988-04-22",
+  "opted_in": true,
+  "location_id": "loc_01HXABC123",
+  "created_at": "2023-11-05T08:00:00Z",
+  "updated_at": "2024-06-10T14:22:00Z"
+}
+```
+
+---
+
+## POST /contacts
+
+Create a new contact or update an existing one. Peerlogic performs an **upsert based on phone number** — if a contact with the provided `phone` already exists in your organization, their record will be updated with any new values you supply. If no match is found, a new contact is created.
+
+### Request Body
+
+<ParamField body="phone" type="string" required>
+  The contact's primary phone number in E.164 format. This is the unique identifier used for the upsert. Example: `+16025550192`.
+</ParamField>
+
+<ParamField body="first_name" type="string" required>
+  Contact's first name.
+</ParamField>
+
+<ParamField body="last_name" type="string" required>
+  Contact's last name.
+</ParamField>
+
+<ParamField body="email" type="string">
+  Contact's email address. Must be a valid email format.
+</ParamField>
+
+<ParamField body="date_of_birth" type="string">
+  Contact's date of birth in `YYYY-MM-DD` format, for example `1988-04-22`.
+</ParamField>
+
+<ParamField body="location_id" type="string">
+  The Peerlogic location ID to associate this contact with. If omitted, the contact is created at the organization level without a specific location assignment.
+</ParamField>
+
+### Request Example
+
+<CodeGroup>
+
+```bash cURL — Create Contact
+curl -X POST "https://api.peerlogic.com/v1/contacts" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "phone": "+16025550444",
+    "first_name": "Emily",
+    "last_name": "Carter",
+    "email": "emily.carter@email.com",
+    "date_of_birth": "1995-07-30",
+    "location_id": "loc_01HXABC123"
+  }'
+```
+
+```python Python
+import requests
+
+API_KEY = "YOUR_API_KEY"
+
+contact_data = {
+    "phone": "+16025550444",
+    "first_name": "Emily",
+    "last_name": "Carter",
+    "email": "emily.carter@email.com",
+    "date_of_birth": "1995-07-30",
+    "location_id": "loc_01HXABC123",
+}
+
+response = requests.post(
+    "https://api.peerlogic.com/v1/contacts",
+    json=contact_data,
+    headers={
+        "Authorization": f"Bearer {API_KEY}",
+        "Content-Type": "application/json",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Response Fields
+
+<ResponseField name="id" type="string">
+  The unique identifier of the created or updated contact.
+</ResponseField>
+
+<ResponseField name="first_name" type="string">
+  Contact's first name.
+</ResponseField>
+
+<ResponseField name="last_name" type="string">
+  Contact's last name.
+</ResponseField>
+
+<ResponseField name="phone" type="string">
+  E.164-formatted primary phone number.
+</ResponseField>
+
+<ResponseField name="email" type="string | null">
+  Email address, or `null` if not provided.
+</ResponseField>
+
+<ResponseField name="date_of_birth" type="string | null">
+  Date of birth in `YYYY-MM-DD` format, or `null`.
+</ResponseField>
+
+<ResponseField name="opted_in" type="boolean">
+  SMS opt-in status. Defaults to `false` for newly created contacts. Use your patient communication workflow to obtain and record consent.
+</ResponseField>
+
+<ResponseField name="location_id" type="string | null">
+  Assigned location ID, or `null` if not specified.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 UTC timestamp of contact creation. Unchanged on updates.
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  ISO 8601 UTC timestamp of the most recent update.
+</ResponseField>
+
+### Response Example
+
+```json
+{
+  "id": "con_01HXNEWPATIENT7",
+  "first_name": "Emily",
+  "last_name": "Carter",
+  "phone": "+16025550444",
+  "email": "emily.carter@email.com",
+  "date_of_birth": "1995-07-30",
+  "opted_in": false,
+  "location_id": "loc_01HXABC123",
+  "created_at": "2024-06-19T12:00:00Z",
+  "updated_at": "2024-06-19T12:00:00Z"
+}
+```
+
+<Tip>
+  When syncing contacts from your practice management system, you can call `POST /contacts` repeatedly using the same phone number — Peerlogic will update the existing record rather than creating duplicates. This makes bulk imports and nightly syncs straightforward to implement without pre-checking for existing records.
+</Tip>

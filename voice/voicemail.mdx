@@ -1,0 +1,92 @@
+---
+title: "Manage Voicemail and Voicemail-to-Email"
+sidebarTitle: "Voicemail"
+description: "Configure voicemail greetings, enable voicemail-to-email transcription delivery, and manage shared voicemail boxes for your dental practice team."
+---
+
+Voicemail is the safety net that catches calls your team cannot answer in the moment. Peerlogic makes that safety net smarter by transcribing every voicemail and delivering it — along with the audio recording — directly to your team's email inboxes. Instead of dialing in to a phone mailbox, your front-desk coordinator can read a voicemail in seconds, prioritize a callback, and respond before the patient tries another practice. This page walks you through setting up greetings, configuring delivery, and managing voicemail boxes for your entire team.
+
+## Setting Up Voicemail Greetings
+
+Every voicemail box in Peerlogic has a greeting that plays before the caller leaves a message. You can either record a greeting directly in the dashboard using your computer's microphone or upload a pre-recorded audio file.
+
+**Accepted audio formats:** MP3, WAV, M4A (mono, 8 kHz or higher, maximum 5 MB)
+
+Keep greetings short — under 20 seconds — and include:
+- Your practice name
+- A brief note that you will return the call promptly
+- Any urgent instructions (for example, a separate number for dental emergencies)
+
+### Set a Custom Greeting
+
+<Steps>
+  <Step title="Navigate to Voicemail settings">
+    Log in to [app.peerlogic.com](https://app.peerlogic.com) and go to **Settings → Voicemail**. Select the correct location from the Location picker if your organization has multiple practices.
+  </Step>
+  <Step title="Select the voicemail box">
+    Click the voicemail box you want to update. Each phone number and ring group can have its own dedicated mailbox. Shared team mailboxes appear in the **Team Mailboxes** section.
+  </Step>
+  <Step title="Record or upload a greeting">
+    Under **Greeting**, choose either:
+    - **Record** — Click the microphone icon, allow browser microphone access, and record your greeting. Play it back before saving.
+    - **Upload** — Click **Upload Audio**, select your file, and confirm the waveform preview looks correct.
+  </Step>
+  <Step title="Set an after-hours greeting (optional)">
+    Toggle **Use separate after-hours greeting** to on if you want callers to hear a different message outside business hours (for example, including your next available appointment time). Upload or record that greeting separately.
+  </Step>
+  <Step title="Save changes">
+    Click **Save Greeting**. The new greeting is active immediately for all new calls that reach this mailbox.
+  </Step>
+</Steps>
+
+## Voicemail-to-Email
+
+Voicemail-to-email delivers a notification to one or more email addresses every time a new message is left in a mailbox. Each notification includes:
+
+- The caller's phone number and, when available, their name from your contact list
+- The date and time of the message
+- An **audio attachment** of the voicemail recording
+- A **text transcription** of the message body so recipients can read it at a glance
+
+### Enable Voicemail-to-Email
+
+1. In **Settings → Voicemail**, open the mailbox you want to configure.
+2. Scroll to the **Voicemail-to-Email** section and toggle the feature to **On**.
+3. Enter the email addresses that should receive notifications, one per line. You can add as many addresses as needed — for example, the front desk shared inbox plus the practice manager.
+4. Choose the **notification format**: email with transcription and audio attachment (recommended), or email with transcription only.
+5. Click **Save**.
+
+<Note>
+  Transcription accuracy depends on audio quality. Encourage patients to call from a quiet environment and to speak clearly after the beep. Transcriptions are generated within seconds of the message being recorded and are included in the email notification.
+</Note>
+
+## Listening to and Managing Voicemails in the Dashboard
+
+In addition to email notifications, every voicemail is stored in the Peerlogic dashboard for review and management.
+
+To access voicemail messages:
+
+1. Navigate to **Communications → Voicemail** in the left-hand sidebar.
+2. Use the **Location** and **Mailbox** filters to narrow your view.
+3. Click any message to expand it — you can play the audio inline, read the full transcription, and see caller details.
+4. Mark messages as **Reviewed** to keep the inbox clean and signal to teammates that the callback has been handled.
+5. To download the audio file, click the **Download** icon next to the message.
+
+Messages remain in the dashboard according to your organization's retention policy (see [Call Recording](/voice/call-recording) for retention details, which apply to voicemail audio as well).
+
+## Shared Voicemail Boxes for Teams
+
+If multiple staff members are responsible for returning calls, a **shared voicemail box** ensures no message is missed because it only landed in one person's private mailbox.
+
+To create a shared mailbox:
+
+1. Go to **Settings → Voicemail → Team Mailboxes**.
+2. Click **Add Team Mailbox** and give it a descriptive name (for example, "Front Desk – Scheduling" or "Billing Team").
+3. Add the email addresses for everyone who should receive voicemail-to-email notifications for this box.
+4. Assign the mailbox as the fallback destination in the relevant call routing rule (see [Call Routing](/voice/call-routing)).
+
+Any team member with access to your Peerlogic account can also view, play, and mark messages in the shared mailbox from the dashboard.
+
+<Tip>
+  Consider enabling the **AI Receptionist** as your primary fallback before voicemail. The AI answers in natural conversation, collects patient information, and handles common requests like appointment confirmations — so patients get immediate help instead of waiting for a callback. Voicemail is still available as a secondary fallback if the AI Receptionist is unavailable or the caller explicitly requests it. Learn more in the [AI Receptionist guide](/ai/ai-receptionist).
+</Tip>

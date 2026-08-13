@@ -1,0 +1,233 @@
+---
+title: "Messages API — Send and Retrieve SMS/MMS"
+sidebarTitle: "Messages"
+description: "Use the Peerlogic Messages API to send outbound SMS and MMS messages to patients and retrieve full conversation history with filtering."
+---
+
+The Messages API lets you send SMS and MMS messages through your Peerlogic phone numbers and retrieve the full history of conversations with patients. You can use this to automate appointment reminders, post-visit follow-ups, recall campaigns, or any custom patient outreach your practice needs.
+
+---
+
+## POST /messages
+
+Send an outbound SMS or MMS message to a patient. To send an MMS, include the `media_url` field with a publicly accessible URL to the image or media file.
+
+### Request Body
+
+<ParamField body="to" type="string" required>
+  The recipient's phone number in E.164 format, for example `+16025550192`. Must be a valid, reachable mobile or SMS-capable number.
+</ParamField>
+
+<ParamField body="from" type="string" required>
+  The Peerlogic-managed phone number to send the message from, in E.164 format. This must be a number assigned to your account.
+</ParamField>
+
+<ParamField body="body" type="string" required>
+  The text content of the message. Maximum 1,600 characters. Long messages may be split into multiple SMS segments by the carrier.
+</ParamField>
+
+<ParamField body="media_url" type="string">
+  A publicly accessible URL pointing to the media file to attach (for MMS). Supported formats: JPEG, PNG, GIF, MP4. The file must be accessible without authentication.
+</ParamField>
+
+### Request Example
+
+<CodeGroup>
+
+```bash cURL — Send SMS
+curl -X POST "https://api.peerlogic.com/v1/messages" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": "+16025550192",
+    "from": "+16025550148",
+    "body": "Hi Sarah! This is a reminder that your cleaning appointment is tomorrow, June 20th at 2 PM. Reply STOP to opt out."
+  }'
+```
+
+```bash cURL — Send MMS
+curl -X POST "https://api.peerlogic.com/v1/messages" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": "+16025550192",
+    "from": "+16025550148",
+    "body": "Here is your post-visit care summary from Sunrise Dental.",
+    "media_url": "https://cdn.example.com/care-summary-june2024.png"
+  }'
+```
+
+</CodeGroup>
+
+### Response Fields
+
+<ResponseField name="id" type="string">
+  Unique identifier for the message, prefixed with `msg_`.
+</ResponseField>
+
+<ResponseField name="to" type="string">
+  The recipient's phone number in E.164 format.
+</ResponseField>
+
+<ResponseField name="from" type="string">
+  The Peerlogic phone number used to send the message.
+</ResponseField>
+
+<ResponseField name="body" type="string">
+  The text content of the message as sent.
+</ResponseField>
+
+<ResponseField name="media_url" type="string | null">
+  The media URL attached to the message, if any. `null` for SMS-only messages.
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Current delivery status of the message. One of `queued`, `sent`, `delivered`, `failed`, or `undelivered`.
+</ResponseField>
+
+<ResponseField name="direction" type="string">
+  Always `outbound` for messages created via this endpoint.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 UTC timestamp when the message was submitted.
+</ResponseField>
+
+### Response Example
+
+```json
+{
+  "id": "msg_01HX9ABCDE5678",
+  "to": "+16025550192",
+  "from": "+16025550148",
+  "body": "Hi Sarah! This is a reminder that your cleaning appointment is tomorrow, June 20th at 2 PM. Reply STOP to opt out.",
+  "media_url": null,
+  "status": "queued",
+  "direction": "outbound",
+  "created_at": "2024-06-19T09:00:00Z"
+}
+```
+
+<Note>
+  Message status reflects the state at the time of the API response. Status updates — such as a transition from `sent` to `delivered` — are delivered asynchronously via webhooks. Subscribe to the `message.status_updated` event to track delivery in real time.
+</Note>
+
+---
+
+## GET /messages
+
+Retrieve a paginated list of messages — both inbound and outbound — with optional filters for contact, date range, and direction.
+
+### Query Parameters
+
+<ParamField query="contact_id" type="string">
+  Filter messages associated with a specific contact. Use the contact's ID from the Contacts API.
+</ParamField>
+
+<ParamField query="start_date" type="string">
+  Return messages created on or after this ISO 8601 UTC timestamp.
+</ParamField>
+
+<ParamField query="end_date" type="string">
+  Return messages created before or at this ISO 8601 UTC timestamp.
+</ParamField>
+
+<ParamField query="direction" type="string">
+  Filter by message direction. Accepted values: `inbound`, `outbound`.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Pagination cursor from a previous response's `next_cursor` field.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="25">
+  Number of records per page. Minimum `1`, maximum `100`.
+</ParamField>
+
+### Request Example
+
+```bash
+curl -X GET "https://api.peerlogic.com/v1/messages?contact_id=con_01HXPATIENT99&direction=inbound&limit=10" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+### Response Fields
+
+<ResponseField name="data" type="array">
+  An array of message objects.
+
+  <Expandable title="Message object fields">
+    <ResponseField name="id" type="string">
+      Unique identifier for the message.
+    </ResponseField>
+    <ResponseField name="to" type="string">
+      Recipient phone number in E.164 format.
+    </ResponseField>
+    <ResponseField name="from" type="string">
+      Sender phone number in E.164 format.
+    </ResponseField>
+    <ResponseField name="body" type="string">
+      Text content of the message.
+    </ResponseField>
+    <ResponseField name="media_url" type="string | null">
+      Attached media URL, or `null` if none.
+    </ResponseField>
+    <ResponseField name="status" type="string">
+      Delivery status: `queued`, `sent`, `delivered`, `failed`, `undelivered`, or `received` (for inbound messages).
+    </ResponseField>
+    <ResponseField name="direction" type="string">
+      `inbound` or `outbound`.
+    </ResponseField>
+    <ResponseField name="contact_id" type="string | null">
+      The ID of the matched contact, if the phone number is associated with a known patient. `null` if unmatched.
+    </ResponseField>
+    <ResponseField name="created_at" type="string">
+      ISO 8601 UTC timestamp when the message was created or received.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="next_cursor" type="string | null">
+  Cursor for the next page of results. `null` if there are no more pages.
+</ResponseField>
+
+<ResponseField name="limit" type="integer">
+  The page size for this response.
+</ResponseField>
+
+### Response Example
+
+```json
+{
+  "data": [
+    {
+      "id": "msg_01HX7INBOUND001",
+      "to": "+16025550148",
+      "from": "+16025550192",
+      "body": "Can I reschedule my appointment on Thursday?",
+      "media_url": null,
+      "status": "received",
+      "direction": "inbound",
+      "contact_id": "con_01HXPATIENT99",
+      "created_at": "2024-06-19T10:32:00Z"
+    },
+    {
+      "id": "msg_01HX9ABCDE5678",
+      "to": "+16025550192",
+      "from": "+16025550148",
+      "body": "Hi Sarah! This is a reminder that your cleaning appointment is tomorrow, June 20th at 2 PM. Reply STOP to opt out.",
+      "media_url": null,
+      "status": "delivered",
+      "direction": "outbound",
+      "contact_id": "con_01HXPATIENT99",
+      "created_at": "2024-06-19T09:00:00Z"
+    }
+  ],
+  "next_cursor": null,
+  "limit": 10
+}
+```
+
+<Warning>
+  Ensure that patients have opted in to receive SMS messages before sending outbound messages. Sending messages to opted-out contacts may violate TCPA regulations. The contact's `opted_in` field in the Contacts API reflects their current consent status.
+</Warning>

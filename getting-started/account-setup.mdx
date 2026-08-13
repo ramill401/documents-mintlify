@@ -1,0 +1,166 @@
+---
+title: "Set Up Your Peerlogic Account and Practice Profile"
+sidebarTitle: "Account Setup"
+description: "Configure your Peerlogic account from scratch — practice profile, phone numbers, team members, and multi-location settings all in one place."
+---
+
+Before your team can take calls or send messages through Peerlogic, you need to configure your account and practice profile. This guide covers everything from your first login and dashboard orientation to adding phone numbers, setting business hours, inviting staff, and preparing for multi-location management.
+
+## Signing In and Navigating the Dashboard
+
+Sign in at [app.peerlogic.com](https://app.peerlogic.com) using the credentials from your welcome email. After your first login, you'll land on the **Home Dashboard** — your central hub for real-time activity across calls, messages, and AI interactions.
+
+The left-hand navigation organizes the platform into these main sections:
+
+- **Home** — live activity feed, recent calls, and quick-action shortcuts
+- **Voice** — call routing, recordings, and voicemail management
+- **Messages** — two-way SMS/MMS inbox and campaign management
+- **AI** — AI Receptionist and Aimee agent configuration
+- **Analytics** — reports, conversational intelligence, and call tracking
+- **Contacts** — patient contact records and interaction history
+- **Administration** — users, locations, billing, and account settings
+
+<Tip>
+  Use the **Location Selector** in the top navigation bar to switch between practice sites quickly. All data views and settings apply to the currently selected Location unless you're in an Administration section with multi-location scope.
+</Tip>
+
+## Configuring Your Practice Profile
+
+Your Practice Profile stores the core identity information for each office location. Peerlogic uses this information to personalize AI greetings, apply the correct time zone to scheduling features, and populate caller ID details.
+
+<Steps>
+  <Step title="Open Practice Profile Settings">
+    Navigate to **Administration** → **Locations** and click on the Location you want to configure. If you haven't created a Location yet, click **Add Location** first.
+  </Step>
+
+  <Step title="Enter Practice Details">
+    Fill in the following fields:
+
+    - **Practice Name** — the public-facing name of your office (e.g., "Bright Smile Dental")
+    - **Street Address, City, State, ZIP** — used for caller ID and patient-facing communications
+    - **Time Zone** — critical for correct scheduling, business hours, and reporting timestamps
+    - **Primary Phone Number** — the main line patients call; you'll verify and assign this in the next section
+  </Step>
+
+  <Step title="Set Business Hours">
+    Under the **Business Hours** section, enable each day your office is open and set the open and close times. Peerlogic uses these hours to:
+
+    - Determine when to route calls to your team vs. the AI Receptionist
+    - Apply "after hours" logic for voicemail and automated responses
+    - Stamp call records with the correct open/closed status
+
+    <Note>
+      If your office observes special holiday closures, you can add one-off date overrides from the **Holiday Hours** tab within the Location settings.
+    </Note>
+  </Step>
+
+  <Step title="Save Your Profile">
+    Click **Save Changes**. Your practice profile is now active and will be reflected across AI greetings, reports, and call routing logic.
+  </Step>
+</Steps>
+
+## Adding and Verifying Phone Numbers
+
+Phone numbers are the connection points between your patients and your practice. You can add new numbers provisioned through Peerlogic or port existing numbers from your current carrier.
+
+<Steps>
+  <Step title="Navigate to Phone Numbers">
+    Go to **Administration** → **Phone Numbers** and select the Location you want to add a number to.
+  </Step>
+
+  <Step title="Add a New Number or Port an Existing One">
+    <Tabs>
+      <Tab title="Get a New Number">
+        1. Click **Add Number** → **Search for a New Number**.
+        2. Enter your area code or city and browse available numbers.
+        3. Select a number and click **Provision Number**.
+        4. Assign it a label (e.g., "Main Line," "After Hours") and associate it with the appropriate Location.
+        5. Click **Confirm**.
+      </Tab>
+      <Tab title="Port an Existing Number">
+        1. Click **Add Number** → **Port a Number**.
+        2. Enter the phone number you want to transfer and your current carrier information.
+        3. Submit the port request. Peerlogic's porting team will contact you within 1–3 business days to complete the transfer.
+
+        <Warning>
+          Number porting can take 7–14 business days depending on your current carrier. Do not cancel service with your existing carrier until porting is confirmed complete.
+        </Warning>
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Verify the Number">
+    Once provisioned, Peerlogic will place a brief automated verification call to confirm the number is active. After verification, the number's status changes to **Active** and it's ready to use in call routing and messaging.
+  </Step>
+</Steps>
+
+## Inviting Team Members and Assigning Roles
+
+Each Peerlogic user has a role that determines what they can see and do on the platform. Assign roles carefully to match each staff member's responsibilities.
+
+<Steps>
+  <Step title="Open the Users Page">
+    Navigate to **Administration** → **Users** and click **Invite User**.
+  </Step>
+
+  <Step title="Enter User Details">
+    Provide the team member's **first name**, **last name**, and **work email address**. They will receive an invitation email with a link to set their password.
+  </Step>
+
+  <Step title="Assign a Role">
+    Select one of the following roles:
+
+    | Role | Access Level |
+    |------|-------------|
+    | **Admin** | Full access to all settings, users, billing, and data across all Locations |
+    | **Manager** | Can configure Location settings, view all calls and messages, and manage Agent users |
+    | **Agent** | Handles calls, messages, and contacts; cannot modify system settings |
+    | **View Only** | Read-only access to activity feeds, reports, and contact records |
+
+    <Note>
+      A single user can hold different roles at different Locations. For example, a practice manager who oversees two offices can be a **Manager** at both without needing Admin-level access to the entire account.
+    </Note>
+  </Step>
+
+  <Step title="Assign to Locations">
+    Check the boxes next to each Location the user should access, then click **Send Invite**.
+  </Step>
+</Steps>
+
+## Multi-Location Setup
+
+If your organization operates more than one practice site, Peerlogic supports centralized management of all Locations from a single account. Each Location maintains its own phone numbers, call routing, business hours, and AI configuration, while Admins can view consolidated analytics and manage users across the entire organization.
+
+<Note>
+  For a complete walkthrough of adding multiple locations, configuring enterprise-level permissions, and setting up organization-wide reporting, see the [Locations administration guide](/administration/locations).
+</Note>
+
+To add a second or subsequent Location:
+
+1. Go to **Administration** → **Locations** → **Add Location**.
+2. Repeat the Practice Profile setup for the new site.
+3. Assign relevant users to the new Location from **Administration** → **Users**.
+
+---
+
+## Frequently Asked Questions
+
+<Accordion title="Can I change a user's role after they've been invited?">
+  Yes. Navigate to **Administration** → **Users**, click the user's name, and select a new role from the **Role** dropdown. The change takes effect immediately — the user does not need to log out and back in.
+</Accordion>
+
+<Accordion title="What happens if I set the wrong time zone for a Location?">
+  All historical call timestamps will display in the originally set time zone. After you correct the time zone, new records will use the updated setting. Contact [support@peerlogic.com](mailto:support@peerlogic.com) if you need historical data retroactively adjusted.
+</Accordion>
+
+<Accordion title="How do I remove a phone number from my account?">
+  Go to **Administration** → **Phone Numbers**, find the number you want to remove, click the **⋯** menu, and select **Release Number**. Note that releasing a number makes it available for other customers to claim — this action cannot be undone.
+</Accordion>
+
+<Accordion title="Can users belong to more than one Location?">
+  Yes. When inviting or editing a user, you can select multiple Locations. The user will be able to switch between their assigned Locations using the Location Selector in the top navigation bar.
+</Accordion>
+
+<Accordion title="What if a team member doesn't receive their invitation email?">
+  Ask them to check their spam or junk folder first. If the email isn't there, you can resend the invite from **Administration** → **Users** by clicking the **⋯** menu next to their name and selecting **Resend Invite**.
+</Accordion>

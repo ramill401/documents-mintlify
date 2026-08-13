@@ -1,0 +1,145 @@
+---
+title: "Security Settings and Compliance in Peerlogic"
+sidebarTitle: "Security"
+description: "Configure two-factor authentication, single sign-on, audit logs, and session controls to keep your organization's Peerlogic account secure."
+---
+
+Protecting patient data and keeping your Peerlogic account secure is a shared responsibility between Peerlogic and your organization. Peerlogic provides a robust set of security controls — including two-factor authentication, single sign-on, encrypted data storage, and comprehensive audit logging — so you can meet your compliance obligations and minimize risk. This guide explains how to configure and use each of these features.
+
+<Warning>
+  Never share your Peerlogic login credentials with another person, even a trusted colleague. Each team member should have their own account. Shared credentials make it impossible to attribute actions in audit logs and significantly increase your security risk.
+</Warning>
+
+<Note>
+  Peerlogic supports HIPAA-compliant operations and offers a **Business Associate Agreement (BAA)** for customers who require one. To request a BAA, contact [support@peerlogic.com](mailto:support@peerlogic.com). Only users with the **Owner** role can execute agreements on behalf of the organization.
+</Note>
+
+---
+
+## Two-Factor Authentication (2FA)
+
+Two-factor authentication adds a second verification step when users log in, protecting accounts even if a password is compromised. Peerlogic supports authenticator app–based 2FA (such as Google Authenticator or Authy).
+
+### Enable 2FA for Your Own Account
+
+1. Click your avatar in the top-right corner and select **Profile & Security**.
+2. Under **Two-Factor Authentication**, click **Enable 2FA**.
+3. Scan the QR code with your authenticator app and enter the six-digit code to verify setup.
+4. Save your backup codes in a secure location — these are the only way to recover access if you lose your authenticator device.
+
+### Require 2FA Organization-Wide
+
+Owners and Admins can enforce 2FA for every user in the organization:
+
+1. Go to **Settings → Security**.
+2. Under **Authentication**, toggle **Require Two-Factor Authentication** to **On**.
+3. Click **Save Settings**.
+
+Once enabled, all users will be prompted to set up 2FA on their next login. Users who do not complete 2FA setup will not be able to access Peerlogic until they do.
+
+<Tip>
+  Enforce 2FA organization-wide before onboarding your full team. It is easier to require it from the start than to retroactively prompt existing users.
+</Tip>
+
+---
+
+## Single Sign-On (SSO)
+
+Peerlogic supports Single Sign-On so your team can log in using your organization's existing identity provider. This simplifies access management and allows you to enforce your company's centralized authentication policies.
+
+### Supported Providers
+
+<CardGroup cols={2}>
+  <Card title="Google Workspace" icon="google">
+    Allow your team to sign in with their Google accounts. Ideal for practices already using Google Workspace for email and productivity.
+  </Card>
+  <Card title="SAML 2.0" icon="shield">
+    Connect any SAML 2.0-compatible identity provider, including Okta, Microsoft Entra ID (Azure AD), OneLogin, and others.
+  </Card>
+</CardGroup>
+
+### Configure Google SSO
+
+1. Go to **Settings → Security → Single Sign-On**.
+2. Select **Google** as your provider.
+3. Click **Connect with Google** and sign in with your Google Workspace admin account to authorize the connection.
+4. Specify which Google Workspace domain(s) are allowed to log in (e.g., `yourpractice.com`).
+5. Click **Save**. Users can now sign in using the **Continue with Google** button on the Peerlogic login page.
+
+### Configure SAML 2.0 SSO
+
+<Steps>
+  <Step title="Open SSO Settings">
+    Go to **Settings → Security → Single Sign-On** and select **SAML 2.0**.
+  </Step>
+  <Step title="Copy Peerlogic's service provider metadata">
+    Peerlogic will display an **Entity ID** and **ACS URL** (Assertion Consumer Service URL). Copy these values — you will need them to configure your identity provider.
+  </Step>
+  <Step title="Configure your identity provider">
+    In your IdP (e.g., Okta, Azure AD), create a new SAML application using Peerlogic's Entity ID and ACS URL. Map the user's email address to the `email` attribute in the SAML assertion.
+  </Step>
+  <Step title="Enter your IdP metadata in Peerlogic">
+    Paste your identity provider's **Metadata URL** or upload the metadata XML file into the Peerlogic SSO configuration form.
+  </Step>
+  <Step title="Test and enable">
+    Click **Test Configuration** to verify the connection works before enabling it for all users. Once confirmed, toggle SSO to **Enabled** and click **Save**.
+  </Step>
+</Steps>
+
+<Warning>
+  Before enforcing SSO, make sure at least one Owner account is configured with SSO access. If SSO is misconfigured and enforced, you could lock all users out of the account.
+</Warning>
+
+---
+
+## Audit Logs
+
+Peerlogic's audit log records every significant action taken within your organization, giving you a complete trail for security review and compliance purposes.
+
+### What Is Logged
+
+- User invitations, role changes, and removals
+- Login events, including failed attempts and location of access
+- Changes to settings (billing, security, integrations, location configuration)
+- Data exports and call recording downloads
+- Admin actions performed by Owners and Admins
+
+### Access the Audit Log
+
+1. Go to **Settings → Security → Audit Log**.
+2. Use the date range picker and filters (user, action type, location) to narrow results.
+3. Click **Export CSV** to download a copy of the log for your records or compliance documentation.
+
+<Note>
+  Audit logs are retained for **12 months** on standard plans. Enterprise plans include extended retention. Contact your account manager if you require longer retention periods.
+</Note>
+
+---
+
+## Data Encryption
+
+Peerlogic encrypts all data to protect it from unauthorized access.
+
+- **In transit:** All data exchanged between your browser, the Peerlogic mobile app, and Peerlogic's servers is encrypted using **TLS 1.2 or higher**.
+- **At rest:** All stored data — including call recordings, transcripts, messages, and patient contact information — is encrypted using **AES-256 encryption**.
+- **Call recordings:** Audio files are stored in encrypted, access-controlled storage and are only accessible to authenticated users in your organization with appropriate permissions.
+
+This encryption posture supports your organization's obligations under HIPAA's Technical Safeguard requirements.
+
+---
+
+## Session Management
+
+Peerlogic automatically logs out inactive sessions to reduce the risk of unauthorized access from unattended devices.
+
+### Configure Session Timeout
+
+1. Go to **Settings → Security → Session Management**.
+2. Set the **Inactivity Timeout** duration. Options range from 15 minutes to 8 hours.
+3. Click **Save Settings**.
+
+<Tip>
+  For front-desk computers in shared or semi-public areas, set the session timeout to 15–30 minutes. For private administrative workstations, a longer timeout reduces friction for staff while still providing protection.
+</Tip>
+
+Users who are timed out will be redirected to the login page and must re-authenticate (including completing 2FA if it is enabled) before regaining access.

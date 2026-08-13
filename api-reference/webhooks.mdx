@@ -1,0 +1,340 @@
+---
+title: "Webhooks API — Register and Manage Event Subscriptions"
+sidebarTitle: "Webhooks"
+description: "Use the Peerlogic Webhooks API to register, list, and delete event subscriptions and receive real-time notifications in your systems."
+---
+
+The Webhooks API lets you register HTTPS endpoints to receive real-time event notifications from Peerlogic. Rather than polling the REST API for new calls, messages, or status changes, you subscribe to the specific events you care about and Peerlogic delivers a signed POST request to your endpoint whenever those events occur.
+
+<Note>
+  This page covers the Webhooks API for programmatic management of webhook subscriptions. For a conceptual overview of how Peerlogic webhooks work — including event types, payload structures, and retry behavior — see the [Webhooks Integration Guide](/integrations/webhooks).
+</Note>
+
+---
+
+## GET /webhooks
+
+Retrieve a list of all webhook subscriptions registered for your organization.
+
+### Request Example
+
+```bash
+curl -X GET "https://api.peerlogic.com/v1/webhooks" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+### Response Fields
+
+<ResponseField name="data" type="array">
+  An array of webhook objects.
+
+  <Expandable title="Webhook object fields">
+    <ResponseField name="id" type="string">
+      Unique identifier for the webhook, prefixed with `wh_`.
+    </ResponseField>
+    <ResponseField name="url" type="string">
+      The HTTPS endpoint URL that Peerlogic delivers events to.
+    </ResponseField>
+    <ResponseField name="events" type="array of strings">
+      The list of event types this webhook is subscribed to. See [Supported Events](#supported-events) below.
+    </ResponseField>
+    <ResponseField name="active" type="boolean">
+      Whether the webhook is currently active. Peerlogic may automatically deactivate a webhook after repeated delivery failures.
+    </ResponseField>
+    <ResponseField name="created_at" type="string">
+      ISO 8601 UTC timestamp when the webhook was registered.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Response Example
+
+```json
+{
+  "data": [
+    {
+      "id": "wh_01HXWEBOOK001",
+      "url": "https://app.example.com/webhooks/peerlogic",
+      "events": ["call.completed", "message.received"],
+      "active": true,
+      "created_at": "2024-05-01T09:00:00Z"
+    },
+    {
+      "id": "wh_01HXWEBOOK002",
+      "url": "https://analytics.example.com/ingest/peerlogic",
+      "events": ["call.completed"],
+      "active": true,
+      "created_at": "2024-06-01T11:30:00Z"
+    }
+  ]
+}
+```
+
+---
+
+## POST /webhooks
+
+Register a new webhook endpoint. You must provide the URL to deliver events to, the list of events to subscribe to, and a secret used to sign payloads for verification.
+
+### Request Body
+
+<ParamField body="url" type="string" required>
+  The HTTPS endpoint URL that will receive webhook payloads. Must use `https://`. Peerlogic will not deliver events to `http://` endpoints.
+</ParamField>
+
+<ParamField body="events" type="array of strings" required>
+  An array of event type strings to subscribe to. You must include at least one event. See [Supported Events](#supported-events) for the full list. To subscribe to all events, pass `["*"]`.
+</ParamField>
+
+<ParamField body="secret" type="string" required>
+  A secret string of your choosing (minimum 16 characters). Peerlogic uses this to compute an HMAC-SHA256 signature on every payload so you can verify authenticity. Store this value securely — you cannot retrieve it after creation.
+</ParamField>
+
+### Request Example
+
+```bash
+curl -X POST "https://api.peerlogic.com/v1/webhooks" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://app.example.com/webhooks/peerlogic",
+    "events": ["call.completed", "message.received", "message.status_updated"],
+    "secret": "wh_secret_a8f3k2m9p4q7r1s6"
+  }'
+```
+
+### Response Fields
+
+<ResponseField name="id" type="string">
+  Unique identifier for the newly created webhook.
+</ResponseField>
+
+<ResponseField name="url" type="string">
+  The HTTPS endpoint URL registered.
+</ResponseField>
+
+<ResponseField name="events" type="array of strings">
+  The event types this webhook is subscribed to.
+</ResponseField>
+
+<ResponseField name="active" type="boolean">
+  Always `true` for newly created webhooks.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 UTC timestamp of registration.
+</ResponseField>
+
+### Response Example
+
+```json
+{
+  "id": "wh_01HXWEBOOK003",
+  "url": "https://app.example.com/webhooks/peerlogic",
+  "events": ["call.completed", "message.received", "message.status_updated"],
+  "active": true,
+  "created_at": "2024-06-19T14:00:00Z"
+}
+```
+
+---
+
+## DELETE /webhooks/{id}
+
+Delete a registered webhook. Once deleted, Peerlogic will stop delivering events to that endpoint. This action is irreversible.
+
+### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the webhook to delete. Example: `wh_01HXWEBOOK003`.
+</ParamField>
+
+### Request Example
+
+```bash
+curl -X DELETE "https://api.peerlogic.com/v1/webhooks/wh_01HXWEBOOK003" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+### Response
+
+A successful deletion returns a `204 No Content` response with an empty body.
+
+---
+
+## Supported Events
+
+The following event types are available for subscription:
+
+| Event | Description |
+|---|---|
+| `call.completed` | Fired when a call ends and its metadata, recording, and transcript are available. |
+| `call.missed` | Fired when an inbound call is not answered. |
+| `message.received` | Fired when an inbound SMS or MMS message is received. |
+| `message.status_updated` | Fired when an outbound message's delivery status changes (for example, `sent` → `delivered`). |
+| `contact.created` | Fired when a new contact record is created. |
+| `contact.updated` | Fired when an existing contact record is modified. |
+
+---
+
+## Verifying Webhook Signatures
+
+Every webhook request Peerlogic delivers includes a `Peerlogic-Signature` header. This is an HMAC-SHA256 signature computed over the raw request body using the `secret` you provided when registering the webhook. You should always verify this signature before processing the payload.
+
+The signature format is:
+
+```
+Peerlogic-Signature: t=1718462400,v1=a4b3c2d1e0f9...
+```
+
+- **`t`** — A Unix timestamp of when the request was sent. Use this to reject requests older than a few minutes and protect against replay attacks.
+- **`v1`** — The HMAC-SHA256 hex digest, computed over the string `{t}.{raw_body}`.
+
+The signed string is constructed as:
+
+```
+{timestamp_value}.{raw_request_body}
+```
+
+<CodeGroup>
+
+```python Python
+import hmac
+import hashlib
+import time
+
+def verify_peerlogic_signature(
+    payload_body: bytes,
+    signature_header: str,
+    secret: str,
+    tolerance_seconds: int = 300,
+) -> bool:
+    """
+    Verify the Peerlogic-Signature header on an incoming webhook request.
+
+    Args:
+        payload_body: The raw (bytes) request body.
+        signature_header: The value of the Peerlogic-Signature header.
+        secret: The webhook secret used when registering the endpoint.
+        tolerance_seconds: Max age in seconds before rejecting as a replay attack.
+
+    Returns:
+        True if the signature is valid and the timestamp is fresh, False otherwise.
+    """
+    # Parse the header: t=...,v1=...
+    parts = dict(item.split("=", 1) for item in signature_header.split(","))
+    timestamp = parts.get("t")
+    received_sig = parts.get("v1")
+
+    if not timestamp or not received_sig:
+        return False
+
+    # Reject stale requests
+    request_age = time.time() - int(timestamp)
+    if request_age > tolerance_seconds:
+        return False
+
+    # Reconstruct the signed string
+    signed_payload = f"{timestamp}.{payload_body.decode('utf-8')}"
+
+    # Compute the expected HMAC-SHA256 signature
+    expected_sig = hmac.new(
+        secret.encode("utf-8"),
+        signed_payload.encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()
+
+    # Use hmac.compare_digest to prevent timing attacks
+    return hmac.compare_digest(expected_sig, received_sig)
+
+
+# Example usage in a Flask app
+from flask import Flask, request, abort
+
+app = Flask(__name__)
+WEBHOOK_SECRET = "wh_secret_a8f3k2m9p4q7r1s6"
+
+@app.route("/webhooks/peerlogic", methods=["POST"])
+def handle_webhook():
+    signature = request.headers.get("Peerlogic-Signature", "")
+    if not verify_peerlogic_signature(request.data, signature, WEBHOOK_SECRET):
+        abort(400, "Invalid webhook signature")
+
+    event = request.json
+    print(f"Received event: {event['type']}")
+    return "", 200
+```
+
+```javascript Node.js
+const crypto = require("crypto");
+
+/**
+ * Verify the Peerlogic-Signature header on an incoming webhook request.
+ *
+ * @param {string} rawBody - The raw request body as a string.
+ * @param {string} signatureHeader - The value of the Peerlogic-Signature header.
+ * @param {string} secret - The webhook secret used when registering the endpoint.
+ * @param {number} toleranceSeconds - Max age in seconds before rejecting as replay.
+ * @returns {boolean} True if the signature is valid and the timestamp is fresh.
+ */
+function verifyPeerlogicSignature(
+  rawBody,
+  signatureHeader,
+  secret,
+  toleranceSeconds = 300
+) {
+  // Parse the header: t=...,v1=...
+  const parts = Object.fromEntries(
+    signatureHeader.split(",").map((p) => p.split("=", 2))
+  );
+  const { t: timestamp, v1: receivedSig } = parts;
+
+  if (!timestamp || !receivedSig) return false;
+
+  // Reject stale requests
+  const requestAge = Math.floor(Date.now() / 1000) - parseInt(timestamp, 10);
+  if (requestAge > toleranceSeconds) return false;
+
+  // Reconstruct the signed string and compute expected signature
+  const signedPayload = `${timestamp}.${rawBody}`;
+  const expectedSig = crypto
+    .createHmac("sha256", secret)
+    .update(signedPayload, "utf8")
+    .digest("hex");
+
+  // Use timingSafeEqual to prevent timing attacks
+  return crypto.timingSafeEqual(
+    Buffer.from(expectedSig),
+    Buffer.from(receivedSig)
+  );
+}
+
+// Example usage in an Express app
+const express = require("express");
+const app = express();
+
+const WEBHOOK_SECRET = "wh_secret_a8f3k2m9p4q7r1s6";
+
+app.post(
+  "/webhooks/peerlogic",
+  express.raw({ type: "application/json" }),
+  (req, res) => {
+    const signature = req.headers["peerlogic-signature"] || "";
+    const rawBody = req.body.toString("utf8");
+
+    if (!verifyPeerlogicSignature(rawBody, signature, WEBHOOK_SECRET)) {
+      return res.status(400).send("Invalid webhook signature");
+    }
+
+    const event = JSON.parse(rawBody);
+    console.log(`Received event: ${event.type}`);
+    res.status(200).send();
+  }
+);
+```
+
+</CodeGroup>
+
+<Warning>
+  Always verify the `Peerlogic-Signature` before processing webhook payloads. Without verification, your endpoint could be exploited by a malicious actor sending forged requests. Additionally, check the `t` timestamp to prevent replay attacks — reject any request where the timestamp is more than 5 minutes old.
+</Warning>

@@ -1,0 +1,111 @@
+---
+title: "Manage Users and Permissions in Peerlogic"
+sidebarTitle: "Users & Permissions"
+description: "Invite team members, assign roles, and control access with Peerlogic's role-based permission system across your organization."
+---
+
+Managing who can access Peerlogic — and what they can do once they're in — is one of the most important administrative tasks for any practice. Peerlogic uses a role-based permission model so you can give each team member exactly the level of access they need, whether you're running a single-location practice or a large DSO with dozens of offices.
+
+<Note>
+  Only users with the **Owner** or **Admin** role can invite new users, change roles, or remove users from your organization.
+</Note>
+
+## User Roles Overview
+
+Peerlogic includes five built-in roles. Assign the role that matches each person's responsibilities in your organization.
+
+| Role | Can Do | Cannot Do |
+|---|---|---|
+| **Owner** | Full access to all settings, billing, users, and data across all locations | Nothing is restricted |
+| **Admin** | Manage users, locations, integrations, and all operational settings | Modify billing or transfer ownership |
+| **Manager** | View and manage calls, messages, and reports for assigned locations; configure location-level settings | Manage users or access billing |
+| **Agent** | Handle calls and messages, view their own activity, use AI Receptionist tools | Access reports, change settings, or manage users |
+| **View Only** | Read-only access to calls, messages, and reports for assigned locations | Take any action or change any setting |
+
+---
+
+## Invite a New User
+
+<Steps>
+  <Step title="Open User Management">
+    Navigate to **Settings → Users & Permissions** in the left sidebar. You will see a list of all current members in your organization.
+  </Step>
+  <Step title="Click Invite User">
+    Select **Invite User** in the top-right corner of the page.
+  </Step>
+  <Step title="Enter the user's email address">
+    Type the email address of the person you want to invite. This is the address they will use to log in to Peerlogic.
+  </Step>
+  <Step title="Assign a role">
+    Choose the appropriate role from the **Role** dropdown. Refer to the role overview table above if you are unsure which role to assign.
+  </Step>
+  <Step title="Assign locations (optional)">
+    If your organization has multiple locations, select the specific locations this user should have access to. Leave this field blank to grant access to all locations.
+  </Step>
+  <Step title="Send the invitation">
+    Click **Send Invite**. Peerlogic will email the new user a link to set up their account. The invitation expires after **72 hours** — you can resend it from the Users list if needed.
+  </Step>
+</Steps>
+
+<Tip>
+  If the invited user doesn't receive the email, ask them to check their spam or junk folder. You can also resend the invitation by finding the user in the **Pending Invitations** section and clicking **Resend**.
+</Tip>
+
+---
+
+## Change a User's Role
+
+You can update a user's role at any time without removing and re-inviting them.
+
+1. Go to **Settings → Users & Permissions**.
+2. Locate the user in the list and click the **⋯ Actions** menu to the right of their name.
+3. Select **Edit Role**.
+4. Choose the new role from the dropdown and click **Save Changes**.
+
+The updated permissions take effect immediately — the user does not need to log out and back in.
+
+---
+
+## Remove a User or Revoke Access
+
+When a team member leaves your practice or no longer needs access, remove them promptly to protect patient data.
+
+1. Go to **Settings → Users & Permissions**.
+2. Find the user and click the **⋯ Actions** menu.
+3. Select **Remove User**.
+4. Confirm the removal in the dialog that appears.
+
+<Warning>
+  Removing a user immediately revokes their access to Peerlogic. Any calls, messages, or activity they created will remain in the system and is not deleted.
+</Warning>
+
+---
+
+## Restrict Users to Specific Locations
+
+For multi-location organizations, you can limit a user's access to one or more specific locations rather than your entire organization.
+
+1. Go to **Settings → Users & Permissions** and open the user's profile.
+2. Under **Location Access**, deselect **All Locations** if it is checked.
+3. Check each location this user should be able to access.
+4. Click **Save Changes**.
+
+Users restricted to specific locations will only see call data, messages, reports, and settings for those locations. They will not be able to access or even view other locations in your organization.
+
+<Note>
+  **Owner** and **Admin** users always have access to all locations and cannot be restricted to a subset.
+</Note>
+
+---
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Can a user access multiple locations?">
+    Yes. When you invite a user or edit their profile, you can assign them to any combination of locations in your organization. Users assigned to multiple locations can switch between them using the location selector in the top navigation bar. Only Owners and Admins automatically have access to every location.
+  </Accordion>
+
+  <Accordion title="What happens to data when a user is removed?">
+    Removing a user revokes their login access but does **not** delete any data they created. All call recordings, messages, notes, and activity logs associated with that user remain fully intact in your Peerlogic account. This ensures your records stay complete for compliance and continuity purposes.
+  </Accordion>
+</AccordionGroup>

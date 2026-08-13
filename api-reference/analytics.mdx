@@ -1,0 +1,156 @@
+---
+title: "Analytics API — Retrieve Practice Analytics Data"
+sidebarTitle: "Analytics"
+description: "Query the Peerlogic Analytics API for aggregated call, message, and appointment metrics across your dental organization's locations."
+---
+
+The Analytics API provides aggregated performance metrics for your dental organization over a specified time period. You can use it to build custom reporting dashboards, automate scheduled reports, or feed Peerlogic data into your business intelligence tools. All metrics are computed from the calls and messages processed by Peerlogic within the date range you specify.
+
+---
+
+## GET /analytics/summary
+
+Retrieve an aggregated summary of key practice metrics for a given date range. You can optionally scope the results to a single location for multi-location organizations.
+
+### Query Parameters
+
+<ParamField query="start_date" type="string" required>
+  The start of the reporting period as an ISO 8601 UTC timestamp, for example `2024-06-01T00:00:00Z`. Results include data from this moment forward.
+</ParamField>
+
+<ParamField query="end_date" type="string" required>
+  The end of the reporting period as an ISO 8601 UTC timestamp, for example `2024-06-30T23:59:59Z`. Results include data up to and including this moment.
+</ParamField>
+
+<ParamField query="location_id" type="string">
+  Scope the summary to a specific Peerlogic location. If omitted, the response aggregates data across all locations in your organization.
+</ParamField>
+
+### Request Example
+
+<CodeGroup>
+
+```bash cURL
+curl -X GET "https://api.peerlogic.com/v1/analytics/summary?start_date=2024-06-01T00:00:00Z&end_date=2024-06-30T23:59:59Z&location_id=loc_01HXABC123" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+```python Python
+import requests
+from datetime import datetime, timezone
+
+API_KEY = "YOUR_API_KEY"
+
+params = {
+    "start_date": "2024-06-01T00:00:00Z",
+    "end_date": "2024-06-30T23:59:59Z",
+    "location_id": "loc_01HXABC123",
+}
+
+response = requests.get(
+    "https://api.peerlogic.com/v1/analytics/summary",
+    params=params,
+    headers={"Authorization": f"Bearer {API_KEY}"},
+)
+
+summary = response.json()
+print(f"Appointments booked: {summary['appointments_booked']}")
+print(f"Missed opportunities: {summary['missed_opportunities']}")
+```
+
+```javascript Node.js
+const fetch = require("node-fetch");
+
+const API_KEY = "YOUR_API_KEY";
+
+const params = new URLSearchParams({
+  start_date: "2024-06-01T00:00:00Z",
+  end_date: "2024-06-30T23:59:59Z",
+  location_id: "loc_01HXABC123",
+});
+
+const response = await fetch(
+  `https://api.peerlogic.com/v1/analytics/summary?${params}`,
+  {
+    headers: { Authorization: `Bearer ${API_KEY}` },
+  }
+);
+
+const summary = await response.json();
+console.log(`Appointments booked: ${summary.appointments_booked}`);
+console.log(`Missed opportunities: ${summary.missed_opportunities}`);
+```
+
+</CodeGroup>
+
+### Response Fields
+
+<ResponseField name="total_calls" type="integer">
+  Total number of calls (inbound and outbound) processed during the period.
+</ResponseField>
+
+<ResponseField name="answered_calls" type="integer">
+  Number of calls that were answered by a staff member or the AI system.
+</ResponseField>
+
+<ResponseField name="missed_calls" type="integer">
+  Number of inbound calls that were not answered and did not reach voicemail.
+</ResponseField>
+
+<ResponseField name="total_messages" type="integer">
+  Total number of SMS and MMS messages (inbound and outbound) processed during the period.
+</ResponseField>
+
+<ResponseField name="appointments_booked" type="integer">
+  Number of calls where the AI determined the outcome was `appointment_booked`.
+</ResponseField>
+
+<ResponseField name="missed_opportunities" type="integer">
+  Number of inbound calls where a patient expressed intent to book but the appointment was not scheduled. This is a key metric for identifying revenue recovery opportunities.
+</ResponseField>
+
+<ResponseField name="avg_call_duration_seconds" type="number">
+  Average duration of answered calls in seconds, rounded to two decimal places.
+</ResponseField>
+
+<ResponseField name="period_start" type="string">
+  The effective start of the reporting period as an ISO 8601 UTC timestamp, reflecting the `start_date` you provided.
+</ResponseField>
+
+<ResponseField name="period_end" type="string">
+  The effective end of the reporting period as an ISO 8601 UTC timestamp, reflecting the `end_date` you provided.
+</ResponseField>
+
+### Response Example
+
+```json
+{
+  "total_calls": 842,
+  "answered_calls": 761,
+  "missed_calls": 47,
+  "total_messages": 1204,
+  "appointments_booked": 318,
+  "missed_opportunities": 34,
+  "avg_call_duration_seconds": 142.75,
+  "period_start": "2024-06-01T00:00:00Z",
+  "period_end": "2024-06-30T23:59:59Z"
+}
+```
+
+<Note>
+  Analytics data is updated with a **15-minute delay**. If you query the summary endpoint for a period that includes the last 15 minutes, some calls or messages may not yet be reflected in the response. For real-time event notifications, use [Webhooks](/api-reference/webhooks) instead.
+</Note>
+
+## Understanding Key Metrics
+
+<Accordion title="What counts as a missed opportunity?">
+  A missed opportunity is an inbound call where Peerlogic's AI detected signals of appointment intent — such as a patient asking about availability or requesting to schedule — but the call ended without an appointment being booked. This includes calls where the patient hung up before speaking to staff, calls that ended in voicemail without a follow-up, and calls where the patient expressed hesitation that was not resolved. Use this metric to prioritize outbound follow-up campaigns.
+</Accordion>
+
+<Accordion title="How is avg_call_duration_seconds calculated?">
+  The average is computed over all answered calls — calls with a status of `answered` — within the specified period. Calls that were not answered (including rings with no pickup, disconnects before answer, and pure voicemail drops) are excluded from this calculation.
+</Accordion>
+
+<Accordion title="Can I get per-location breakdowns in one request?">
+  The summary endpoint returns a single aggregated result per request. To get per-location data for a multi-location organization, make one request per `location_id`. If you have many locations, consider running these requests in parallel and combining the results client-side.
+</Accordion>

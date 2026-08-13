@@ -1,0 +1,121 @@
+---
+title: "Practice Management System Integrations"
+sidebarTitle: "Practice Management"
+description: "Connect Peerlogic to Dentrix, Eaglesoft, Carestream Dental, Open Dental, Curve Dental, or Denticon to sync patient and appointment data automatically."
+---
+
+Your practice management system is the authoritative record for patient demographics, appointments, and clinical notes. Peerlogic integrates directly with the most widely used dental PMS platforms so that data flows both ways — pulling what Peerlogic needs to drive smarter communications and writing relevant conversation data back to the patient chart, without any manual effort from your team.
+
+<Note>
+  You will need **admin-level credentials** for your practice management system to complete the integration setup. If you do not have admin access, contact your PMS administrator before beginning.
+</Note>
+
+## Supported practice management systems
+
+| Practice Management System | Connection type | Notes |
+|---|---|---|
+| **Dentrix** | Direct API | Supports Dentrix G6 and later |
+| **Eaglesoft** | Direct API | Requires Eaglesoft 21 or later |
+| **Carestream Dental** | Direct API | Compatible with Carestream CS Solutions |
+| **Open Dental** | Direct API / Database | Self-hosted and cloud deployments supported |
+| **Curve Dental** | Cloud API | Native OAuth 2.0 connection |
+| **Denticon** | Cloud API | Multi-location support included |
+
+<Tip>
+  Don't see your PMS listed? Contact [Peerlogic Support](mailto:support@peerlogic.com) to ask about compatibility or request a new integration. Custom connections are also possible via the [Peerlogic REST API](/api-reference).
+</Tip>
+
+## What the integration does
+
+Once your PMS is connected, Peerlogic keeps four categories of data in sync automatically:
+
+<CardGroup cols={2}>
+  <Card title="Patient Contacts" icon="address-book">
+    Patient names, phone numbers, and contact preferences are imported from your PMS and kept current. New patients added in the PMS appear in Peerlogic automatically.
+  </Card>
+  <Card title="Appointment Data" icon="calendar">
+    Upcoming and past appointments are pulled from your PMS to power automated reminders, recall campaigns, and post-visit follow-ups without manual scheduling.
+  </Card>
+  <Card title="Call Notes Write-Back" icon="pen-to-square">
+    When a call is completed and a note is added in Peerlogic, that note is written back to the patient's chart in your PMS — keeping the clinical record complete.
+  </Card>
+  <Card title="Provider Lists" icon="user-doctor">
+    Your provider roster is synced so that calls and messages can be routed and attributed to the correct provider or operatory within Peerlogic.
+  </Card>
+</CardGroup>
+
+## How to connect your PMS
+
+The steps below use **Dentrix** as the primary example. The overall flow is the same for all supported systems; system-specific credential fields are labeled clearly in the dashboard.
+
+<Steps>
+  <Step title="Open the Integrations settings">
+    In the Peerlogic dashboard, go to **Settings** > **Integrations** and click **Add Integration**.
+  </Step>
+  <Step title="Select your practice management system">
+    Choose your PMS from the list of available integrations. Click the tile for **Dentrix** (or your system) to open the connection form.
+  </Step>
+  <Step title="Enter your PMS credentials">
+    Provide the required connection details. For Dentrix, this includes:
+    - **Server hostname or IP address** — the machine running Dentrix on your local network
+    - **Database name** — typically `DENTRIX` unless your IT team has customized it
+    - **Admin username and password** — your Dentrix administrator account credentials
+
+    For cloud-based systems like Curve Dental or Denticon, you will be redirected to your PMS provider's login page to authorize the connection via OAuth.
+  </Step>
+  <Step title="Select your location">
+    If your Peerlogic account has multiple locations, choose which location this PMS connection applies to. Each location can have its own independent PMS connection.
+  </Step>
+  <Step title="Run the initial sync">
+    Click **Connect and Sync**. Peerlogic will validate your credentials and run the first full sync. Depending on the size of your patient database, the initial sync may take between 5 and 30 minutes. You will receive an email notification when it is complete.
+  </Step>
+  <Step title="Verify the connection">
+    Once the sync completes, go to **Settings** > **Integrations** and confirm your PMS shows a **Connected** status with a green indicator. Review the sync summary to confirm patient and appointment counts look correct.
+  </Step>
+</Steps>
+
+## Data sync schedule
+
+| Data type | Sync frequency | Trigger |
+|---|---|---|
+| Patient contacts | Every 4 hours | Automatic |
+| Appointments | Every 15 minutes | Automatic |
+| Provider list | Once daily | Automatic (2:00 AM local time) |
+| Call notes write-back | Immediately after call | Event-triggered |
+| Manual sync | On demand | Initiated by you in Settings |
+
+You can trigger a manual sync at any time by going to **Settings** > **Integrations**, clicking your PMS connection, and selecting **Sync Now**.
+
+## Troubleshooting sync issues
+
+If your integration shows an error or your data appears out of date, use the table below to diagnose and resolve the most common issues.
+
+| Error | Likely cause | How to resolve |
+|---|---|---|
+| `Authentication failed` | PMS credentials have changed or expired | Re-enter your admin credentials in **Settings** > **Integrations** |
+| `Connection timed out` | PMS server is unreachable from Peerlogic | Verify the server IP/hostname is correct and that your firewall allows outbound connections to Peerlogic's IP ranges |
+| `Sync partially completed` | A subset of records had validation errors | Download the sync error log from the integration detail page and correct the flagged records in your PMS |
+| `Write-back failed` | Call note could not be posted to the patient chart | Confirm that the patient record exists in the PMS and that your PMS user account has write permissions |
+| `No appointments found` | Appointment date range filter is too narrow | Check the appointment sync window in **Settings** > **Integrations** > **Configure** |
+
+<Warning>
+  If you reset or change your PMS admin password, update the credentials in Peerlogic immediately. A stale password will cause all syncs to fail and may interrupt appointment reminders and recall campaigns until the connection is restored.
+</Warning>
+
+## Frequently asked questions
+
+<Accordion title="Will Peerlogic write data back to my PMS?">
+  Yes — call notes are the primary data that Peerlogic writes back to your PMS. When a staff member adds a note to a call in Peerlogic, that note is automatically posted to the corresponding patient's chart in your PMS. Peerlogic does not modify appointment records, clinical notes, treatment plans, or billing data in your PMS.
+</Accordion>
+
+<Accordion title="What happens if my PMS goes offline?">
+  If Peerlogic cannot reach your PMS during a scheduled sync, it will retry the sync automatically up to three times over the following hour. If all retries fail, you will receive an email alert and the integration status in the dashboard will show a warning. Any call notes queued for write-back during the outage will be held and retried once the connection is restored. No data is lost.
+</Accordion>
+
+<Accordion title="Can I connect multiple PMS systems for multiple locations?">
+  Yes. Peerlogic supports one PMS connection per location, and you can have different PMS systems at different locations within the same Peerlogic account. For example, your main office might use Dentrix while a satellite location uses Open Dental — both can be connected simultaneously and managed from the same **Settings** > **Integrations** page. Data from each location remains scoped to that location unless cross-location reporting is enabled.
+</Accordion>
+
+<Accordion title="Is my PMS data encrypted in transit?">
+  All data exchanged between Peerlogic and your PMS is encrypted in transit using TLS 1.2 or higher. Credentials you enter in the dashboard are stored using AES-256 encryption and are never displayed in plaintext after the initial save.
+</Accordion>

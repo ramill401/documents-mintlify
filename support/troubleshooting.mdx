@@ -1,0 +1,171 @@
+---
+title: "Troubleshoot Common Peerlogic Issues"
+sidebarTitle: "Troubleshooting"
+description: "Step-by-step guidance for diagnosing and resolving common voice, AI, messaging, integration, and login issues in Peerlogic."
+---
+
+Most issues in Peerlogic can be resolved quickly with a few targeted checks. This guide walks you through the most common problems reported by dental practice teams, organized by area. For each issue, follow the troubleshooting steps in order — they are arranged from most to least likely cause. If you work through all the steps and the problem persists, escalate to Peerlogic Support using the contact details at the bottom of each section.
+
+---
+
+## Voice Issues
+
+<AccordionGroup>
+  <Accordion title="Calls not routing correctly">
+    If inbound calls are not reaching the right destination — going to the wrong staff member, skipping the AI Receptionist, or not ringing at all — follow these steps:
+
+    1. **Check call routing settings.** Go to **Settings → Locations**, select the affected location, and open **Call Routing**. Verify the routing rules match your intended setup (AI first, staff first, or direct to voicemail).
+    2. **Confirm business hours are correct.** Incorrect business hours can cause calls to route to voicemail or after-hours handling unexpectedly. Go to **Settings → Locations → Business Hours** and verify the schedule.
+    3. **Check the phone number assignment.** Make sure the correct phone number is assigned to this location under **Settings → Locations → Phone Numbers**.
+    4. **Test with a live call.** Call the number from a mobile phone and note exactly what happens — does it ring, go to voicemail immediately, or give a busy signal?
+    5. **Check for active call routing rules or overrides.** Temporary overrides (such as holiday closures) may be active. Review the **Overrides** tab in Call Routing settings.
+
+    **Escalate to support if:** Calls consistently fail to connect or you receive a "number not in service" message. Include your location name and phone number in your support request.
+  </Accordion>
+
+  <Accordion title="Poor call audio quality">
+    Choppy audio, echo, or one-sided audio on calls is usually caused by network or device issues.
+
+    1. **Check your internet connection.** Peerlogic's voice features require a stable broadband connection. Run a speed test at [fast.com](https://fast.com) — you need at least 1 Mbps upload/download per concurrent call.
+    2. **Check for network congestion.** If the issue happens at predictable times (e.g., mid-morning), other high-bandwidth activity on your network (video streaming, large file uploads) may be competing with voice traffic. Consider a QoS (Quality of Service) rule on your router to prioritize voice traffic.
+    3. **Try a different device or headset.** Plug in a different headset or switch to your computer's built-in microphone and speaker to rule out a hardware issue.
+    4. **Disable VPN.** If your computer is connected to a VPN, try disconnecting it and placing a test call. VPNs can introduce latency that degrades audio quality.
+    5. **Clear your browser cache** if you use Peerlogic in a web browser, then reload the page.
+
+    **Escalate to support if:** Audio quality is consistently poor across multiple devices and network conditions. Note the time and location of poor-quality calls in your support request.
+  </Accordion>
+
+  <Accordion title="Voicemail not delivering to email">
+    If voicemail-to-email notifications are not arriving, the most common causes are configuration errors and email filtering.
+
+    1. **Verify the email address on file.** Go to **Settings → Locations**, select the location, and open **Voicemail Settings**. Confirm the notification email address is correct.
+    2. **Check your spam or junk folder.** Voicemail notification emails may be filtered. Add `notifications@peerlogic.com` to your email whitelist or safe senders list.
+    3. **Test voicemail delivery.** Leave yourself a voicemail on the location's number, then wait up to five minutes for the email to arrive.
+    4. **Check your email server's filtering rules.** If your practice uses a managed email system (e.g., Microsoft 365 or Google Workspace with strict spam filtering), ask your IT administrator to whitelist Peerlogic's sending domain.
+
+    **Escalate to support if:** Voicemails are recorded in Peerlogic but email delivery is still failing after whitelisting.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## AI Receptionist
+
+<AccordionGroup>
+  <Accordion title="Aimee is not answering calls">
+    If the AI Receptionist is not picking up inbound calls when it should be:
+
+    1. **Check that AI Receptionist is enabled.** Go to **Settings → Locations → Call Routing** and confirm the AI Receptionist is enabled and set to answer calls. If it is set to "Staff first," Aimee will only engage after staff don't answer.
+    2. **Verify business hours.** Aimee only answers calls during configured business hours unless you have also enabled after-hours AI handling. Check **Settings → Locations → Business Hours**.
+    3. **Confirm your phone number is active.** Go to **Settings → Locations → Phone Numbers** and verify the number has an **Active** status.
+    4. **Check for any active call routing overrides** (such as a holiday mode) that may be bypassing the AI.
+
+    **Escalate to support if:** AI Receptionist is enabled and all settings appear correct, but calls still go unanswered.
+  </Accordion>
+
+  <Accordion title="Aimee is giving incorrect information">
+    If Aimee is providing wrong details to callers — such as incorrect hours, wrong office address, or outdated services — the issue is almost always in the knowledge base or greeting script.
+
+    1. **Review the AI Receptionist knowledge base.** Go to **Settings → AI Receptionist → Knowledge Base** for the affected location. Check that all practice details (hours, address, services, insurance accepted) are current and accurate.
+    2. **Update the greeting script.** Go to **Settings → Locations → AI Receptionist Greeting** and review the script for any outdated information.
+    3. **Review recent call transcripts.** Open a call where incorrect information was given and read the transcript to identify exactly what Aimee said. This will help you pinpoint which part of the knowledge base needs updating.
+    4. **Save your changes and place a test call** to verify Aimee is now using the updated information.
+
+    **Escalate to support if:** Aimee is giving incorrect information that does not appear to come from your knowledge base or greeting script, as this may indicate a system issue.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Messaging
+
+<AccordionGroup>
+  <Accordion title="Messages not delivering">
+    If messages sent from Peerlogic are not reaching patients:
+
+    1. **Verify the patient's phone number.** Open the contact record and confirm the mobile number is correct and formatted properly (10-digit US number).
+    2. **Check the patient's opt-out status.** If the contact shows **Opted Out** in their profile, messages cannot be sent. The patient must reply START to re-opt in.
+    3. **Check your messaging usage.** Go to **Settings → Billing** and confirm you have not exceeded your plan's monthly message limit.
+    4. **Check carrier filtering.** Certain message content (links, specific keywords) can trigger carrier-level spam filtering. Simplify the message text and try again.
+    5. **Review the message status in Peerlogic.** Each sent message shows a delivery status (Delivered, Failed, Pending). A **Failed** status with an error code can help diagnose the issue.
+
+    **Escalate to support if:** Messages consistently fail to deliver to multiple patients with valid, opted-in numbers. Include the message status and any error codes in your support request.
+  </Accordion>
+
+  <Accordion title="Patients not receiving appointment reminders">
+    Automated appointment reminders are triggered by your practice management system integration. If reminders are not going out:
+
+    1. **Confirm the PMS integration is active.** Go to **Settings → Integrations** and check that your practice management system shows a **Connected** status.
+    2. **Check reminder configuration.** Go to **Settings → Messaging → Appointment Reminders** and verify that reminders are enabled and the send timing is configured (e.g., 48 hours before appointment).
+    3. **Verify the patient has a valid mobile number** in both Peerlogic and your PMS. If the number is missing or mismatched, the reminder will not send.
+    4. **Check the patient's opt-out status** in Peerlogic.
+    5. **Review the reminder log.** In the Messaging section, filter by message type **Appointment Reminder** to see a record of what was sent and what failed.
+
+    **Escalate to support if:** The integration is connected, reminders are enabled, and patient data looks correct, but reminders still are not sending.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Integrations
+
+<AccordionGroup>
+  <Accordion title="PMS sync is failing">
+    If your practice management system integration is showing errors or data is not syncing:
+
+    1. **Check the integration status.** Go to **Settings → Integrations** and look at the status indicator for your PMS. A red or yellow status usually includes an error message with details.
+    2. **Re-authenticate the integration.** Credentials or API tokens can expire. Click **Reconnect** or **Re-authenticate** in the integration settings and follow the prompts to re-establish the connection.
+    3. **Check for PMS software updates.** If your PMS was recently updated, the integration connector may need a corresponding update. Check with your PMS vendor or Peerlogic support.
+    4. **Verify network access.** The computer or server running your PMS must be able to reach Peerlogic's integration endpoints. If your practice has a firewall, ensure Peerlogic's IP ranges are allowed.
+
+    **Escalate to support if:** Re-authentication does not resolve the error, or the integration status shows a persistent failure. Include the error message or code shown in the integration settings.
+  </Accordion>
+
+  <Accordion title="Contacts not appearing in Peerlogic">
+    If patient contacts from your PMS are not showing up in Peerlogic:
+
+    1. **Confirm the integration is connected and syncing** (see above).
+    2. **Check the sync frequency.** Contact syncing may run on a schedule (e.g., every hour). Wait for the next scheduled sync and check again.
+    3. **Verify the contact exists in your PMS** with a valid name and at least one phone number. Contacts without a phone number are not imported.
+    4. **Search for the contact in Peerlogic** using the phone number rather than the name, in case there is a spelling discrepancy.
+    5. **Trigger a manual sync** if your integration supports it. Go to **Settings → Integrations**, select your PMS, and click **Sync Now**.
+
+    **Escalate to support if:** Contacts are confirmed in the PMS with valid phone numbers but are still not appearing after a manual sync.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Login & Access
+
+<AccordionGroup>
+  <Accordion title="Can't log in">
+    If you cannot access your Peerlogic account:
+
+    1. **Reset your password.** On the Peerlogic login page, click **Forgot password?** and follow the instructions. Check your spam folder if the reset email doesn't arrive within a few minutes.
+    2. **Check your 2FA device.** If your organization requires two-factor authentication, make sure the time on your authenticator app is synced correctly. Most authenticator apps have a "Sync time" option in settings.
+    3. **Try a different browser or incognito window.** Browser extensions or cached sessions can sometimes prevent login. Try opening Peerlogic in a private/incognito window.
+    4. **Clear your browser cookies and cache** for the Peerlogic domain.
+    5. **Check if SSO is required.** If your organization uses Google or SAML SSO, you must use the **Continue with Google** or SSO button rather than entering a password manually.
+
+    **Escalate to support if:** You have reset your password and still cannot log in, or you are locked out due to too many failed attempts. Contact [support@peerlogic.com](mailto:support@peerlogic.com) from your registered email address.
+  </Accordion>
+
+  <Accordion title="User not receiving invitation email">
+    If a new team member hasn't received their Peerlogic invitation:
+
+    1. **Ask them to check their spam or junk folder.** Invitation emails are occasionally filtered, especially on corporate email systems.
+    2. **Verify the email address you used.** Go to **Settings → Users & Permissions → Pending Invitations** and confirm the email address is spelled correctly.
+    3. **Resend the invitation.** In the Pending Invitations list, click **Resend** next to the user's name. A fresh invitation will be sent immediately.
+    4. **Check if the invitation has expired.** Peerlogic invitations expire after 72 hours. If it has expired, resend it and make sure the new user accepts promptly.
+    5. **Ask your IT administrator to whitelist** `noreply@peerlogic.com` if your organization uses strict email filtering.
+
+    **Escalate to support if:** Multiple resent invitations are not arriving, which may indicate a delivery issue with the recipient's email domain.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Still Need Help?
+
+If you have worked through the steps above and the issue persists, contact the Peerlogic support team. See the [Contact Support](/support/contact-support) page for all available support channels and what to include in your request to get the fastest resolution.

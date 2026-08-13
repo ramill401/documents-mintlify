@@ -1,0 +1,111 @@
+---
+title: "Add and Manage Locations in Peerlogic"
+sidebarTitle: "Locations"
+description: "Set up and configure each physical practice location in Peerlogic, including phone numbers, business hours, and call routing settings."
+---
+
+In Peerlogic, a **Location** represents a single physical office or site in your organization. Every phone number, call routing rule, AI Receptionist configuration, and user assignment is tied to a specific location. Whether you operate one practice or a DSO with dozens of offices, keeping your locations properly configured ensures that calls, messages, and reports are always accurate and well-organized.
+
+<Tip>
+  Set up a unique AI Receptionist greeting for each location to give patients a personalized experience. You can reference the location name and relevant staff details in the greeting script directly from the location's settings page.
+</Tip>
+
+---
+
+## What Is a Location in Peerlogic?
+
+A location is the foundational unit of your Peerlogic organization. Everything operational — phone numbers, business hours, call routing, messaging, and AI Receptionist behavior — is configured at the location level. This design makes it easy to manage each office independently while still giving leadership a unified view across all sites.
+
+If you are a single-practice operator, you will typically have one location. DSO customers often have one location per physical office, allowing each front-desk team to work within their own context while executives and managers monitor performance organization-wide.
+
+---
+
+## Add a New Location
+
+<Steps>
+  <Step title="Navigate to Location Settings">
+    Go to **Settings → Locations** in the left sidebar. You will see a list of all currently active locations in your organization.
+  </Step>
+  <Step title="Click Add Location">
+    Select **Add Location** in the top-right corner of the page.
+  </Step>
+  <Step title="Enter the location details">
+    Fill in the following required fields:
+    - **Location Name** — a clear, recognizable name (e.g., "Downtown Seattle Office")
+    - **Street Address, City, State, ZIP** — the physical address of this office
+    - **Time Zone** — select the correct time zone so business hours and reporting timestamps are accurate
+  </Step>
+  <Step title="Configure phone numbers">
+    Assign an existing phone number to this location or request a new one from the **Phone Numbers** section. At least one phone number is required for call routing and AI Receptionist features to function.
+  </Step>
+  <Step title="Set business hours">
+    Define the days and hours your office is open. Peerlogic uses these hours to determine when the AI Receptionist answers live versus routing to voicemail or an after-hours message.
+  </Step>
+  <Step title="Configure call routing">
+    Choose how inbound calls are handled:
+    - **AI Receptionist first** — Aimee answers and triages the call
+    - **Ring staff first, then AI** — Peerlogic rings your front desk before involving the AI
+    - **Direct to voicemail after hours** — automatically routes to voicemail outside business hours
+  </Step>
+  <Step title="Save the location">
+    Click **Save Location**. The new location is immediately active and visible in your organization's location list.
+  </Step>
+</Steps>
+
+---
+
+## Per-Location Settings
+
+Once a location is created, you can fine-tune every aspect of how it operates. Access these settings by going to **Settings → Locations** and clicking on the location name.
+
+| Setting | Description |
+|---|---|
+| **Name & Address** | Update the display name and physical address at any time |
+| **Time Zone** | Controls timestamps in reports and the AI Receptionist schedule |
+| **Business Hours** | Define open hours, lunch breaks, and holiday closures |
+| **Phone Numbers** | Assign, swap, or request additional numbers for this location |
+| **Call Routing** | Set ring order, overflow rules, and after-hours behavior |
+| **AI Receptionist Greeting** | Customize the script Aimee uses when answering calls for this location |
+| **Voicemail Settings** | Configure voicemail-to-email delivery and greeting message |
+
+---
+
+## Assign Users to a Location
+
+Users in Peerlogic can be assigned to one or more locations. To assign a user to this location:
+
+1. Go to **Settings → Users & Permissions**.
+2. Find the user and click the **⋯ Actions** menu, then select **Edit**.
+3. Under **Location Access**, check the box next to this location.
+4. Click **Save Changes**.
+
+Alternatively, from the Location settings page, open the **Team Members** tab to see all users currently assigned to that location and add new ones directly.
+
+<Note>
+  Users with the **Owner** or **Admin** role automatically have access to all locations. Location-based restrictions apply only to Manager, Agent, and View Only roles.
+</Note>
+
+---
+
+## Multi-Location Reporting
+
+When your organization has more than one location, Peerlogic's analytics dashboards let you compare performance across all sites from a single view. You can filter reports by individual location or view a roll-up of the entire organization.
+
+For a full walkthrough of cross-location reporting, see the [Reports & Dashboards](/analytics/reports-and-dashboards) guide.
+
+---
+
+## Deactivate a Location
+
+If a practice closes or is no longer using Peerlogic, you can deactivate it rather than permanently delete it. Deactivating preserves all historical data — calls, messages, and reports — while removing the location from active views.
+
+1. Go to **Settings → Locations**.
+2. Click the **⋯ Actions** menu next to the location.
+3. Select **Deactivate Location**.
+4. Confirm the action in the dialog.
+
+<Warning>
+  Deactivating a location immediately stops all call routing, AI Receptionist functionality, and messaging for that location's phone numbers. Make sure you have transferred or redirected any active phone numbers before deactivating.
+</Warning>
+
+To reactivate a deactivated location, return to **Settings → Locations**, toggle the view to **Inactive**, and click **Reactivate** next to the location name.

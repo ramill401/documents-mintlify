@@ -1,0 +1,94 @@
+---
+title: "Configure Call Routing Rules for Your Practice"
+sidebarTitle: "Call Routing"
+description: "Set up inbound call routing rules in Peerlogic — ring groups, IVR menus, time-based flows, and after-hours handling for every dental practice location."
+---
+
+Call routing determines exactly what happens the moment a patient dials your practice. Without a deliberate routing strategy, calls ring a single phone until no one answers and the patient hangs up frustrated. With Peerlogic's routing rules, you decide which staff ring simultaneously or in sequence, how long each attempt lasts, what callers hear while they wait, and where the call goes if the practice is closed. Good routing reduces missed calls, shortens patient wait times, and ensures after-hours inquiries are captured rather than lost.
+
+## Routing Types
+
+Peerlogic supports several routing strategies. You can mix and combine them within a single rule to build exactly the flow your practice needs.
+
+<Tabs>
+  <Tab title="Ring All">
+    **Ring All** (also called a simultaneous ring group) causes every phone in the group to ring at the same time. The first staff member who picks up claims the call. This is the most common strategy for small front-desk teams where everyone should have an equal chance to answer.
+  </Tab>
+  <Tab title="Round Robin">
+    **Round Robin** distributes calls evenly across the members of a ring group by rotating which agent rings first on each new call. Use this when you want to balance call volume across multiple coordinators or prevent one person from always fielding the first ring.
+  </Tab>
+  <Tab title="Priority-Based">
+    **Priority-based** routing lets you rank agents or groups so that the highest-priority destination always rings first. If that destination does not answer within a configurable timeout, the call cascades to the next priority level. Use this for practices where a dedicated patient coordinator should always have the first opportunity to answer.
+  </Tab>
+  <Tab title="Time-Based">
+    **Time-based** routing sends calls to different destinations depending on the current time of day and day of week. During business hours the call follows your normal ring group; outside those hours it automatically shifts to after-hours handling — an IVR menu, the AI Receptionist, or voicemail.
+  </Tab>
+  <Tab title="IVR Menu">
+    **IVR menus** (Interactive Voice Response) greet callers with a recorded prompt and route them based on a keypad selection. For example: *"Press 1 for scheduling, press 2 for billing, press 3 for the doctor on call."* Each option can lead to a separate ring group, extension, external number, or voicemail box.
+  </Tab>
+</Tabs>
+
+## Create a Routing Rule
+
+<Steps>
+  <Step title="Open Call Routing settings">
+    Log in to [app.peerlogic.com](https://app.peerlogic.com), then navigate to **Settings → Call Routing**. If your organization has multiple locations, confirm the correct location is selected in the Location picker at the top of the page.
+  </Step>
+  <Step title="Select the phone number to configure">
+    Click the phone number you want to set up a routing rule for. Local and toll-free numbers you manage appear in the list. If the number is not listed, verify it is assigned to this location in **Settings → Phone Numbers**.
+  </Step>
+  <Step title="Choose a routing strategy">
+    Under **Inbound Routing**, click **Add Routing Rule** and select a strategy — Ring All, Round Robin, Priority, Time-Based, or IVR Menu. You can layer multiple strategies together (for example, a time-based rule that triggers a Ring All group during business hours and redirects to the AI Receptionist after hours).
+  </Step>
+  <Step title="Add destinations">
+    Assign the phones, extensions, or ring groups that should receive calls under this rule. Set a **ring timeout** (typically 20–30 seconds) before the call proceeds to the next destination or fallback action.
+  </Step>
+  <Step title="Configure a fallback action">
+    Choose what happens when no one answers within the timeout period. Options include forwarding to voicemail, playing an IVR menu, transferring to the AI Receptionist, or forwarding to an external phone number.
+  </Step>
+  <Step title="Set business hours (for time-based rules)">
+    If you selected a time-based strategy, define your open hours for each day of the week. Calls outside those hours automatically follow the after-hours routing path you configure in the next step.
+  </Step>
+  <Step title="Save and test">
+    Click **Save Rule**. Place a test call from a mobile phone to confirm callers hear the correct greeting and calls ring the intended devices. See the note below about testing before going live.
+  </Step>
+</Steps>
+
+## After-Hours Routing
+
+When your practice is closed, unanswered calls should still serve patients — not dead-end in a generic voicemail. Peerlogic gives you several after-hours options:
+
+- **AI Receptionist** — The AI answers in natural conversation, confirms practice hours, collects the patient's name and reason for calling, and can handle appointment-related questions. This is the recommended option for practices that want to capture every opportunity.
+- **After-Hours IVR** — Play a custom recording with your hours and emergency contact information, then offer callers the option to leave a voicemail.
+- **Voicemail** — Send callers directly to a mailbox with a custom after-hours greeting. Enable voicemail-to-email to ensure the message lands in your team's inbox.
+- **External Forwarding** — Forward after-hours calls to an answering service or on-call staff mobile number.
+
+To configure after-hours routing, open the **Time-Based** section of your routing rule and define the **Closed Hours** path separately from the open-hours path.
+
+## Multi-Location Routing
+
+Each location in your Peerlogic organization maintains its own independent routing rules. A routing change at your main office does not affect satellite locations. When building routing rules:
+
+- Switch to the correct location in the **Location** picker before making changes.
+- Phone numbers are assigned per location and can only appear in routing rules for the location they belong to.
+- Ring groups and extensions are also scoped per location — you cannot route a call from Location A directly to an extension defined under Location B without first setting up external forwarding.
+
+If you manage a large organization with many locations, contact your Peerlogic Customer Success Manager about bulk routing templates that let you push a standardized routing configuration across multiple locations at once.
+
+## Frequently Asked Questions
+
+<Accordion title="What happens if no one answers?">
+  If a call exhausts every destination in your routing rule without being answered, it follows the **fallback action** you configured — typically voicemail, an IVR menu, or the AI Receptionist. Make sure every routing rule has a fallback defined; otherwise the caller hears a busy signal. You can audit this in **Settings → Call Routing** by checking that each rule shows a fallback destination.
+</Accordion>
+
+<Accordion title="Can I route calls differently by day of week?">
+  Yes. Time-based routing rules let you define separate schedules for each day of the week. For example, you can route Saturday calls to a limited ring group (just the on-call coordinator) and Sunday calls directly to voicemail or the AI Receptionist. To set this up, choose **Time-Based** as your routing strategy, then click **Add Schedule** for each day and assign the appropriate destination.
+</Accordion>
+
+<Accordion title="How do I set up an IVR phone menu?">
+  In your routing rule, select **IVR Menu** as the destination (either as the primary strategy or as a fallback). Click **Edit IVR Menu** to upload or record a greeting prompt, then add a key press option for each branch (digits 0–9, * and # are supported). Each option routes to a ring group, extension, voicemail box, or another IVR menu. Keep IVR menus to three or four options — longer menus frustrate callers and increase hang-up rates.
+</Accordion>
+
+<Note>
+  Always test a new routing rule before communicating it to patients. Call in from a mobile phone that is not part of your ring group, and trace the call through every branch — including the fallback path and after-hours path. Peerlogic's **Call Logs** (under **Reports → Call Activity**) show exactly which routing steps each test call hit, making it easy to spot misconfigurations.
+</Note>

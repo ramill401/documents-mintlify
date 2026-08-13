@@ -1,0 +1,118 @@
+---
+title: "Reports and Dashboards for Dental Practices"
+sidebarTitle: "Reports"
+description: "Peerlogic's built-in reports give dental teams instant visibility into call volume, missed calls, campaign ROI, and team performance—filterable by location and exportable as CSV."
+---
+
+The Peerlogic Analytics dashboard brings together every data point from your calls—volume, sentiment, outcomes, and campaign attribution—into a set of structured reports your team can act on immediately. Reports update in near real-time, work across single locations and large DSO networks alike, and can be exported or scheduled for automatic email delivery so key stakeholders stay informed without logging in every day.
+
+## Accessing the Analytics dashboard
+
+Navigate to **Analytics** in the left sidebar of your Peerlogic dashboard. The main view shows a summary card for each report category. Select any card to open the full report, or use the top navigation tabs to move between report types directly.
+
+## Available report types
+
+<CardGroup cols={2}>
+  <Card title="Call Volume" icon="chart-line">
+    View total inbound and outbound calls broken down by day, hour, or week. Identify peak call times to optimize staffing and routing schedules.
+  </Card>
+  <Card title="Missed Calls" icon="phone-missed">
+    See every unanswered call with caller details, time of day, and tracking source. Use this report to prioritize callbacks and spot coverage gaps.
+  </Card>
+  <Card title="Opportunity Summary" icon="magnifying-glass-dollar">
+    Review all AI-flagged missed opportunities ranked by score, service category, and location. Track how many open opportunities your team has recovered over time.
+  </Card>
+  <Card title="Campaign Performance" icon="bullhorn">
+    Compare tracking sources and ad campaigns by call volume, answer rate, and appointments booked. Tie marketing spend directly to scheduled patients.
+  </Card>
+  <Card title="Team Performance" icon="users">
+    Measure individual and team call metrics—answer rate, average handle time, outcome tag distribution, and sentiment score averages.
+  </Card>
+</CardGroup>
+
+## Filtering reports
+
+Every report supports the same set of filters so you can narrow the data to exactly the slice you need.
+
+| Filter | Options |
+|---|---|
+| **Date range** | Today, last 7 days, last 30 days, last 90 days, custom range |
+| **Location** | All locations, or any individual site |
+| **Team member** | All staff, or a specific front-desk agent or phone user |
+| **Phone number** | All numbers, or a specific tracking or practice number |
+| **Call direction** | Inbound, outbound, or both |
+
+Apply filters using the controls at the top of any report view. Peerlogic remembers your last filter selection within a session so you don't have to re-apply them as you switch between report tabs.
+
+## Multi-location reporting for DSOs {#multi-location}
+
+If your organization manages multiple practice locations, Peerlogic aggregates data across all sites into a single unified view. Use the **Location** filter to toggle between the organization-wide rollup and an individual location's data.
+
+The multi-location view includes:
+
+- **Location comparison table** — side-by-side metrics for call volume, missed call rate, opportunity score, and appointments booked across every site
+- **Site rankings** — automatically sorted by the metric of your choice so you can quickly identify top-performing and underperforming locations
+- **Drill-down** — click any location row to load that site's full report without leaving the dashboard
+
+<Note>
+  Access to multi-location data is controlled by your user role. Organization Admins see all locations by default. Location Managers see only the sites assigned to their profile. Contact your Peerlogic account administrator to adjust role permissions.
+</Note>
+
+## Exporting data as CSV
+
+All reports can be exported as a CSV file for use in Excel, Google Sheets, or your practice management system.
+
+<Steps>
+  <Step title="Open the Call Volume report">
+    Navigate to **Analytics → Call Volume**. Apply any date range, location, or other filters you want reflected in the export.
+  </Step>
+  <Step title="Select Export">
+    Click the **Export** button in the top-right corner of the report view. A dropdown appears with format options—select **CSV**.
+  </Step>
+  <Step title="Confirm the export scope">
+    A confirmation dialog shows the date range and filters applied. Verify these match your intent, then select **Download**.
+  </Step>
+  <Step title="Open the file">
+    Your browser downloads a `.csv` file named with the report type and date range (e.g., `call-volume-2024-06-01-to-2024-06-30.csv`). Open it in your preferred spreadsheet application to sort, filter, and build additional analysis.
+  </Step>
+</Steps>
+
+<Note>
+  CSV exports include all columns visible in the dashboard view plus several additional metadata fields (call ID, tracking source ID, raw duration in seconds) that are hidden from the default table for readability.
+</Note>
+
+## Scheduled reports
+
+Set up automated report delivery so the right people receive fresh data in their inbox without having to log in to the dashboard.
+
+**To schedule a report:**
+
+1. Open any report and apply the filters you want the scheduled version to use.
+2. Select **Schedule** from the top-right menu.
+3. Choose a delivery frequency: **Daily**, **Weekly** (select day of week), or **Monthly** (select day of month).
+4. Enter one or more email addresses to receive the report. You can include people who don't have a Peerlogic login.
+5. Choose the export format—**PDF summary** or **CSV data file**.
+6. Select **Save Schedule**.
+
+Peerlogic sends the report at 7:00 AM in your practice's configured time zone. You can edit or delete any scheduled report from **Settings → Scheduled Reports**.
+
+<Tip>
+  Schedule a weekly **Missed Calls** report to be delivered to your practice manager every Monday morning. Reviewing the prior week's missed calls at the start of the week creates a consistent rhythm for identifying coverage gaps and coaching opportunities before they compound.
+</Tip>
+
+## Tips for getting the most from your dashboard
+
+<CardGroup cols={2}>
+  <Card title="Set a weekly review cadence" icon="calendar-check">
+    Block 15 minutes each week to review Missed Calls and Opportunity Summary. Consistent review turns the data into action rather than a report nobody reads.
+  </Card>
+  <Card title="Compare week-over-week" icon="arrows-left-right">
+    Use the custom date range filter to compare the same week across different months. Seasonal patterns in call volume are normal—knowing yours helps you staff accordingly.
+  </Card>
+  <Card title="Share reports with your marketing partner" icon="share-nodes">
+    Export the Campaign Performance CSV and share it with your agency each month so budget decisions are grounded in actual appointment conversions, not just click data.
+  </Card>
+  <Card title="Use Team Performance in 1:1s" icon="user-check">
+    Pull a team member's metrics before their next coaching session. Concrete data makes feedback more objective and easier for staff to act on.
+  </Card>
+</CardGroup>

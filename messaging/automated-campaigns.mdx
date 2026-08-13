@@ -1,0 +1,150 @@
+---
+title: "Set Up Automated Messaging Campaigns"
+sidebarTitle: "Campaigns"
+description: "Create automated SMS sequences for appointment reminders, recall outreach, post-visit follow-ups, and review requests triggered by patient events."
+---
+
+Automated messaging campaigns let you reach patients with the right message at exactly the right moment — without your front desk lifting a finger. You define the trigger, the message, and the timing once, and Peerlogic handles every send from that point forward. Campaigns draw on live data from your practice management system integration so messages are always accurate and personalized.
+
+## What Are Campaigns?
+
+A campaign is an automated message sequence tied to a specific trigger event or schedule. When the trigger condition is met for a patient — for example, an appointment is booked or a recall due date arrives — Peerlogic queues the defined messages and sends them at the configured times. Each campaign can contain one message or a multi-step sequence sent over several days.
+
+Campaigns run silently in the background and respect opt-out status automatically. Any patient who has replied STOP or been manually marked as opted out is skipped regardless of whether they match the trigger criteria.
+
+## Campaign Types
+
+<CardGroup cols={2}>
+  <Card title="Appointment Reminders" icon="calendar-check">
+    Automatically remind patients of upcoming appointments. Send an initial confirmation when the appointment is booked, a reminder 48 hours before, and a same-day reminder the morning of the visit.
+  </Card>
+  <Card title="Recall & Reactivation" icon="rotate">
+    Re-engage patients who are due for a hygiene visit or haven't been in for a defined period. Triggered by recall due dates or inactivity thresholds from your PMS.
+  </Card>
+  <Card title="Post-Visit Follow-Up" icon="heart-pulse">
+    Check in with patients after an appointment. Collect feedback, answer questions about post-procedure care, or deliver aftercare instructions automatically.
+  </Card>
+  <Card title="Review Requests" icon="star">
+    Ask satisfied patients to share their experience on Google or your preferred review platform. Sent automatically after a visit is marked complete.
+  </Card>
+  <Card title="Custom Campaigns" icon="sliders">
+    Build a campaign around any trigger and message sequence your practice needs — new patient welcome messages, referral requests, seasonal promotions, and more.
+  </Card>
+</CardGroup>
+
+## Create an Appointment Reminder Campaign
+
+Follow these steps to build a standard appointment reminder campaign with a booking confirmation, a 48-hour reminder, and a same-day reminder.
+
+<Steps>
+  <Step title="Open the Campaigns section">
+    Navigate to **Messaging → Campaigns** in the left sidebar and click **New Campaign**.
+  </Step>
+  <Step title="Name your campaign and choose a type">
+    Enter a descriptive internal name such as "Appointment Reminders – All Providers". Select **Appointment Reminder** as the campaign type. This pre-loads the available trigger options relevant to appointments.
+  </Step>
+  <Step title="Set the first trigger — appointment booked">
+    Add your first message step. Set the trigger to **Appointment Booked** with a delay of **0 minutes** (immediate). Compose the confirmation message using personalization tokens:
+
+    ```
+    Hi {patient_first_name}, your appointment with {provider_name} at {practice_name} is confirmed for {appointment_date} at {appointment_time}. Reply STOP to opt out.
+    ```
+  </Step>
+  <Step title="Add the 48-hour reminder step">
+    Click **Add Step**. Set the trigger to **X Days Before Appointment** and enter **2** days. Write your reminder message:
+
+    ```
+    Hi {patient_first_name}, a friendly reminder that you have an appointment with {provider_name} at {practice_name} tomorrow, {appointment_date}. Questions? Just reply to this message.
+    ```
+  </Step>
+  <Step title="Add the same-day reminder step">
+    Click **Add Step** again. Set the trigger to **X Hours Before Appointment** and enter **3** hours. Compose a brief same-day message:
+
+    ```
+    Hi {patient_first_name}, see you today at {appointment_time}! {practice_name} — {practice_address}. Reply STOP to opt out.
+    ```
+  </Step>
+  <Step title="Review compliance settings">
+    Confirm that **Skip Opted-Out Contacts** is enabled (it is by default). Choose the allowed sending window — for example, 8:00 AM to 7:00 PM in your practice's time zone — so no messages send outside business hours.
+  </Step>
+  <Step title="Activate the campaign">
+    Click **Save and Activate**. The campaign status changes to **Active** and will begin processing qualifying appointments immediately.
+  </Step>
+</Steps>
+
+## Trigger Options
+
+Choose the trigger that best matches when your message should send.
+
+| Trigger | Description | Common Use |
+|---|---|---|
+| **Appointment Booked** | Fires the moment an appointment is created in your PMS | Booking confirmations |
+| **X Days Before Appointment** | Fires a set number of days before the scheduled date | 48-hour reminders |
+| **X Hours Before Appointment** | Fires a set number of hours before the scheduled time | Same-day reminders |
+| **Appointment Completed** | Fires when the appointment status is updated to completed | Post-visit follow-ups, review requests |
+| **Recall Due Date** | Fires when a patient's recall due date is reached or within a set window | Hygiene recall reminders |
+| **Last Visit Date** | Fires a set number of months after the patient's most recent visit | Reactivation campaigns |
+| **Custom Date / Schedule** | Fires on a specific date or on a recurring schedule you define | Seasonal promotions, manual outreach |
+
+## Personalization Tokens
+
+Insert tokens into your message text to replace placeholder values with real patient and appointment data at send time. Tokens are surrounded by curly braces.
+
+| Token | Replaced With |
+|---|---|
+| `{patient_first_name}` | The patient's first name as it appears in your PMS |
+| `{patient_last_name}` | The patient's last name |
+| `{appointment_date}` | The date of the appointment (e.g., Monday, June 9) |
+| `{appointment_time}` | The time of the appointment (e.g., 2:30 PM) |
+| `{provider_name}` | The name of the treating provider |
+| `{practice_name}` | Your practice's name as configured in Settings |
+| `{practice_address}` | Your practice's street address |
+| `{practice_phone}` | Your practice's main phone number |
+
+<Warning>
+  Always preview your messages with sample data before activating a campaign. If a token value is missing from a patient's record — for example, no provider is assigned — the token may render as blank or display a fallback value. Audit your PMS data regularly to minimize incomplete records.
+</Warning>
+
+## Opt-Out Handling in Campaigns
+
+Campaigns automatically skip any contact who has opted out. You do not need to manually filter your audience before each send.
+
+- When a patient replies STOP during an active campaign sequence, all future steps in that sequence are cancelled for that patient immediately.
+- Opted-out contacts are never re-enrolled in a campaign unless they text START to opt back in.
+- The campaign's performance report shows an **Opted Out** count so you can track opt-out trends over time.
+
+## Pause and Deactivate Campaigns
+
+You may need to temporarily halt a campaign — for example, during a practice closure or while you revise the message content.
+
+- **Pause:** Navigate to **Messaging → Campaigns**, find the campaign, and click **Pause**. Messages already queued for the next 30 minutes will still send; messages scheduled further out are held. Resume at any time by clicking **Resume**.
+- **Deactivate:** Click **Deactivate** to stop the campaign from enrolling new patients. Patients already mid-sequence continue to receive their remaining steps unless you also click **Cancel All Pending Messages**.
+- **Archive:** Once a campaign is no longer needed, click **Archive** to remove it from the active list while preserving its performance history.
+
+## Campaign Performance Metrics
+
+Monitor how your campaigns are performing under **Messaging → Campaigns → [Campaign Name] → Analytics**.
+
+| Metric | What It Measures |
+|---|---|
+| **Messages Sent** | Total number of messages delivered in this campaign |
+| **Delivery Rate** | Percentage of sent messages confirmed as delivered by the carrier |
+| **Reply Rate** | Percentage of patients who replied to at least one message in the sequence |
+| **Opt-Out Rate** | Percentage of recipients who replied STOP after receiving a campaign message |
+| **Link Click Rate** | Percentage of recipients who tapped a trackable link in the message (if applicable) |
+
+A high opt-out rate (above 2–3%) is a signal to review your message frequency, content, or audience targeting.
+
+## Frequently Asked Questions
+
+<Accordion title="Can I send a campaign to all of my patients at once?">
+  You can target broad audiences, but Peerlogic and carrier guidelines require that bulk sends be spread out over time rather than blasted all at once. Peerlogic enforces a throughput limit based on your 10DLC registration tier. For large sends — for example, a reactivation campaign targeting thousands of lapsed patients — Peerlogic queues messages and delivers them in batches throughout the day. You'll see a **Queued** count in the campaign analytics while the batch is processing. If you need to reach a large audience quickly, contact Peerlogic Support to discuss throughput options for your registration tier.
+</Accordion>
+
+<Accordion title="What time do automated messages send?">
+  Peerlogic sends campaign messages within the **Allowed Sending Window** you configure on each campaign. The default window is 8:00 AM – 7:00 PM in your practice's local time zone. If a trigger fires outside this window — for example, a patient books a late-night appointment online — Peerlogic holds the message and sends it as soon as the window opens the next morning. You can adjust the sending window for each campaign under **Campaign Settings → Delivery Window**. For time-sensitive messages like same-day reminders, make sure the window is wide enough that the message sends before the appointment time.
+</Accordion>
+
+<Accordion title="How do I avoid double-sending reminders?">
+  Peerlogic includes a **Duplicate Suppression** setting on all appointment reminder campaigns. When enabled, the system checks whether a patient has already received a reminder for the same appointment before queuing a new one. This prevents patients from receiving two 48-hour reminders if, for example, an appointment is rescheduled and the trigger fires again. Enable duplicate suppression under **Campaign Settings → Advanced → Suppress Duplicate Messages for the Same Appointment**. Additionally, if you run multiple reminder campaigns (for example, one per provider or per appointment type), use audience filters to make sure each patient only qualifies for one campaign per appointment.
+</Accordion>
